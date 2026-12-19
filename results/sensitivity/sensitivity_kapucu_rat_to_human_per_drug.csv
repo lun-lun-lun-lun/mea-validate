@@ -1,0 +1,13 @@
+feature_set,drug,n_human_wells,n_correct,recall,most_predicted_as
+raw_spike_well,Control,4,0,0.0,D-AP5
+raw_spike_well,CNQX,4,2,0.5,Control
+raw_spike_well,D-AP5,4,0,0.0,CNQX
+raw_spike_well,GABA,4,0,0.0,CNQX
+raw_spike_well,Gabazine,4,1,0.25,D-AP5
+raw_spike_well,KainicAcid,4,0,0.0,Control
+baseline_norm_spike_well,Control,4,4,1.0,Control
+baseline_norm_spike_well,CNQX,4,4,1.0,CNQX
+baseline_norm_spike_well,D-AP5,4,0,0.0,CNQX
+baseline_norm_spike_well,GABA,4,0,0.0,CNQX
+baseline_norm_spike_well,Gabazine,4,4,1.0,Gabazine
+baseline_norm_spike_well,KainicAcid,4,0,0.0,CNQX

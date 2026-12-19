@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: "mea-validate: Empirical Variance Components, FDA NAM Statistical Power, and Split-Leakage Audit for Neural MEA Pharmacology"
+message: "If you use this software or the empirical variance/power tables in your work, please cite it as below."
+type: software
+authors:
+  - name: "Lun Lun"
+repository-code: "https://github.com/lun-lun-lun-lun/mea-validate"
+url: "https://lun-lun-lun-lun.github.io/mea-validate/"
+license: MIT
+version: 0.1.0
+date-released: "2026-12-19"
+keywords:
+  - microelectrode array
+  - pharmacology
+  - new approach methodologies
+  - FDA ISTAND
+  - statistical power
+  - mixed-effects models
+  - cross-validation
+  - data leakage

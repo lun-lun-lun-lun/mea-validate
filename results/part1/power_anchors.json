@@ -1,0 +1,13 @@
+{
+  "human_hipsc_pavlinek_dpd29": {
+    "var_donor": 0.013760331284192184,
+    "var_plate_plus_batch": 0.4687477543951303,
+    "var_well_resid": 0.5174919143206775,
+    "var_donor_x_trt_from_E2": 0.0
+  },
+  "rat_cortical_epa_div12_vehicle": {
+    "var_date": 0.41671020804069303,
+    "var_plate": 0.1102769736549859,
+    "var_well_resid": 0.47301281830432107
+  }
+}

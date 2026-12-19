@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.venv/
+venv/
+
+# Raw electrophysiological data (keep outside git!)
+data/
+pharma_data/
+*.h5
+*.hdf5
+*.mat
+*.zip
+*.tar.gz
+*.pkl
+*.pickle
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
