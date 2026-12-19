@@ -6,6 +6,7 @@ authors:
   - name: "Lun Lun"
 repository-code: "https://github.com/lun-lun-lun-lun/mea-validate"
 url: "https://lun-lun-lun-lun.github.io/mea-validate/"
+doi: "10.5281/zenodo.25409065"
 license: MIT
 version: 0.1.0
 date-released: "2026-12-19"

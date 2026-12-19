@@ -1,6 +1,7 @@
 # mea-validate
 
 [![Tests](https://github.com/lun-lun-lun-lun/mea-validate/actions/workflows/ci.yml/badge.svg)](https://github.com/lun-lun-lun-lun/mea-validate/actions/workflows/ci.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25409065.svg)](https://doi.org/10.5281/zenodo.25409065)
 [![License: MIT](https://img.shields.io/badge/License-MIT-teal.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](pyproject.toml)
 [![Interactive Calculator](https://img.shields.io/badge/Interactive_Calculator-GitHub_Pages-1b9e77.svg)](https://lun-lun-lun-lun.github.io/mea-validate/)
