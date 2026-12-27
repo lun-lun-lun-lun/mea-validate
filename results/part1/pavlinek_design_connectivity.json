@@ -1,0 +1,38 @@
+{
+  "n_bipartite_components": 2,
+  "components": [
+    {
+      "donors": [
+        "H1",
+        "H9",
+        "KOLF",
+        "SCT"
+      ],
+      "plates": [
+        "2",
+        "3",
+        "4",
+        "41",
+        "42",
+        "5"
+      ]
+    },
+    {
+      "donors": [
+        "272XX",
+        "59XY"
+      ],
+      "plates": [
+        "6",
+        "7",
+        "8"
+      ]
+    }
+  ],
+  "age29_full_median_non_well_icc": 0.5429744506087368,
+  "age29_component1_median_non_well_icc": 0.5888577177004664,
+  "age29_full_median_batch_plus_plate": 0.4687477543951303,
+  "age29_component1_median_batch_plus_plate": 0.5242921494349838,
+  "max_lrt_plate_addition_all_ages": 2.205524651799351e-11,
+  "max_lrt_plate_addition_age29": 1.1368683772161603e-13
+}

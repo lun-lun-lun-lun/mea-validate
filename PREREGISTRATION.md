@@ -5,6 +5,8 @@
 **Schema-only audit completed before lock:** Verified file integrity, column headers, row counts, and experimental-design nesting/crossing (`cell_line × batch × plate_number`, `date × apid.date × wllt`, treatment labels and doses) without reading or summarizing any electrophysiological outcome values.  
 **Raw data location (outside git & OneDrive):** `~/pharma_data\` (see `~/pharma_data\MANIFEST.md`).
 
+> **Provenance & v0.2.0 errata note (appended post-audit; original pre-registration text below is preserved verbatim):** The original pre-registration lock commit (`3a29251`) belonged to the pre-release development repository prior to public `v0.1.0`, and local development paths referenced below (`research_notes/...`, `regulatory/...`, `~/pharma_data\MANIFEST.md`) reflect that local workspace. All schema-level discoveries and methodological corrections made between `v0.1.0` and `v0.2.0` (including the Pavlinek E2 3-treated-donor audit, EPA primary endpoint names, Lonardoni embedded sampling frequencies, Trujillo 8 active wells, and the EPA Task A label-free plate z-score control) are logged transparently in [`RESULTS.md`](RESULTS.md).
+
 ---
 
 ## 1. Research questions

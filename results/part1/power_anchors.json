@@ -1,13 +1,48 @@
 {
   "human_hipsc_pavlinek_dpd29": {
-    "var_donor": 0.013760331284192184,
-    "var_plate_plus_batch": 0.4687477543951303,
-    "var_well_resid": 0.5174919143206775,
-    "var_donor_x_trt_from_E2": 0.0
+    "n_primary_endpoints": 5,
+    "var_donor": 0.01548473184383926,
+    "var_plate_plus_batch": 0.5274897187648976,
+    "var_well_resid": 0.45702554939126316,
+    "median_non_well_icc": 0.5429744506087368,
+    "raw_median_donor_icc": 0.0137603312841923,
+    "raw_median_batch_plus_plate_icc": 0.4687477543951303,
+    "var_donor_x_trt_from_E2_treated": 0.0
   },
   "rat_cortical_epa_div12_vehicle": {
-    "var_date": 0.41671020804069303,
-    "var_plate": 0.1102769736549859,
-    "var_well_resid": 0.47301281830432107
+    "n_primary_endpoints": 6,
+    "primary_endpoints": [
+      "burst_duration_mean",
+      "burst_rate",
+      "correlation_coefficient_mean",
+      "firing_rate_mean",
+      "mutual_information_norm",
+      "per_burst_spike_percent"
+    ],
+    "var_date": 0.4607440299658867,
+    "var_plate": 0.13882469391893332,
+    "var_well_resid": 0.40043127611518,
+    "median_non_well_icc": 0.59956872388482,
+    "raw_median_date_icc": 0.4574859329283478,
+    "raw_median_plate_icc": 0.13784301147797362
+  },
+  "rat_cortical_kosnik_acute_dmso_baseline": {
+    "n_primary_endpoints": 6,
+    "n_wells_dmso": 598,
+    "n_wells_all_qc": 9053,
+    "n_dates": 69,
+    "n_plates": 205,
+    "var_date": 0.5083520707197701,
+    "var_plate": 0.12224901267637099,
+    "var_well_resid": 0.36939891660385893,
+    "median_non_well_icc": 0.6306010833961411,
+    "all_qc_median_non_well_icc": 0.5774007799079725
+  },
+  "rat_cortical_kosnik_acute_bic_heterogeneity": {
+    "n_paired_plates": 204,
+    "n_dates": 69,
+    "median_var_date_x_bic_in_bl_sd2": 0.30087615036290283,
+    "max_var_date_x_bic_in_bl_sd2": 5.151510994025358,
+    "median_abs_bic_effect_in_bl_sd": 0.9106906772978838
   }
 }

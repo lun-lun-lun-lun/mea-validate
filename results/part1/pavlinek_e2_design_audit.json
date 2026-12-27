@@ -1,0 +1,21 @@
+{
+  "total_rows": 744,
+  "baseline_rows": 408,
+  "treated_rows": 336,
+  "donors_in_raw_table": [
+    "H1",
+    "H9",
+    "KOLF",
+    "SCT"
+  ],
+  "donors_with_treated_rows": [
+    "H9",
+    "KOLF",
+    "SCT"
+  ],
+  "baseline_only_batches": [
+    "H1_b1",
+    "SCT_b2"
+  ],
+  "duplicate_well_day_meas_rows": 24
+}

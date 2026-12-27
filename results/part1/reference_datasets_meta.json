@@ -1,7 +1,9 @@
 {
   "kosnik_2020_table_S1_neuroactives": 41,
   "kosnik_2020_table_S1_negatives": 32,
+  "kosnik_2020_table_S1_total_reference": 73,
   "kosnik_2020_table_S3_active_chemicals": 237,
   "epa_243_chem_class_rows": 243,
-  "epa_auc_tcplfit2_rows": 4335
+  "epa_auc_tcplfit2_rows": 4335,
+  "epa_auc_tcplfit2_unique_chemicals": 241
 }
