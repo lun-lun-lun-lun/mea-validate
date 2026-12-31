@@ -8,8 +8,8 @@ repository-code: "https://github.com/lun-lun-lun-lun/mea-validate"
 url: "https://lun-lun-lun-lun.github.io/mea-validate/"
 doi: "10.5281/zenodo.25409065"
 license: MIT
-version: 0.2.0
-date-released: "2026-12-27"
+version: 0.4.0
+date-released: "2026-12-31"
 keywords:
   - microelectrode array
   - pharmacology

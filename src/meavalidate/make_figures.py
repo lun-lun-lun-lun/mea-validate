@@ -135,7 +135,7 @@ def make_fig2_power_and_type1(part1_dir: pathlib.Path, fig_dir: pathlib.Path) ->
     ax.set_ylim(0, 1.03)
     ax.set_xlim(1.8, 8.5)
     ax.set_title("B. Human hiPSC MEA Power (Pavlinek DPD-29 ICCs)\nNote: between-plate uses 2× total physical plates")
-    ax.legend(frameon=False, loc="lower right", fontsize=7.5, ncol=1)
+    ax.legend(frameon=True, facecolor="white", framealpha=0.90, edgecolor="none", loc="lower right", fontsize=7.5, ncol=1)
 
     fig.savefig(fig_dir / "fig2_type1_inflation_and_power_curves.png", bbox_inches="tight")
     plt.close(fig)

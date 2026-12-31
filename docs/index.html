@@ -35,9 +35,9 @@
       padding: 1.6rem 1.5rem 1.4rem;
       border-bottom: 3px solid var(--teal);
     }
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem; }
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 0 1.25rem; }
     header h1 { margin: 0 0 0.35rem; font-size: 1.55rem; letter-spacing: -0.01em; }
-    header p { margin: 0; color: #cbd5e1; font-size: 0.95rem; max-width: 840px; }
+    header p { margin: 0; color: #cbd5e1; font-size: 0.95rem; max-width: 880px; }
     header a { color: #5eead4; text-decoration: none; }
     header a:hover { text-decoration: underline; }
     .tabs {
@@ -65,11 +65,11 @@
     .panel.active { display: block; }
     .grid-2 {
       display: grid;
-      grid-template-columns: minmax(300px, 385px) 1fr;
+      grid-template-columns: minmax(310px, 400px) 1fr;
       gap: 1.25rem;
       align-items: start;
     }
-    @media (max-width: 840px) { .grid-2 { grid-template-columns: 1fr; } }
+    @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -81,8 +81,8 @@
     .card h2 { margin: 0 0 0.75rem; font-size: 1.08rem; }
     .presets { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
     .preset-btn {
-      font-size: 0.8rem;
-      padding: 0.38rem 0.68rem;
+      font-size: 0.79rem;
+      padding: 0.36rem 0.64rem;
       border-radius: 6px;
       border: 1px solid var(--border);
       background: #f1f5f9;
@@ -91,22 +91,23 @@
       font-weight: 500;
     }
     .preset-btn:hover { background: #e2e8f0; }
-    .control { margin-bottom: 0.82rem; }
+    .control { margin-bottom: 0.78rem; }
     .control label {
       display: flex;
       justify-content: space-between;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 600;
-      margin-bottom: 0.2rem;
+      margin-bottom: 0.18rem;
     }
     .control label span.val { color: var(--teal); font-variant-numeric: tabular-nums; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; }
     input[type="range"] { width: 100%; accent-color: var(--teal); }
     select, input[type="text"] {
       width: 100%;
-      padding: 0.45rem 0.55rem;
+      padding: 0.44rem 0.55rem;
       border-radius: 6px;
       border: 1px solid var(--border);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       background: #fff;
       color: var(--ink);
     }
@@ -119,22 +120,34 @@
     }
     .kpis {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
-      gap: 0.75rem;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 0.72rem;
       margin-bottom: 1rem;
     }
     .kpi {
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 0.75rem 0.85rem;
+      padding: 0.72rem 0.82rem;
       background: #f8fafc;
     }
     .kpi.ok { background: var(--ok-bg); border-color: var(--ok-border); }
     .kpi.warn { background: var(--warn-bg); border-color: var(--warn-border); }
-    .kpi .k-label { font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
-    .kpi .k-val { font-size: 1.45rem; font-weight: 700; font-variant-numeric: tabular-nums; margin-top: 0.15rem; }
-    .kpi .k-sub { font-size: 0.76rem; color: var(--muted); }
-    .note { font-size: 0.84rem; color: var(--muted); margin-top: 0.6rem; }
+    .kpi .k-label { font-size: 0.74rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+    .kpi .k-val { font-size: 1.38rem; font-weight: 700; font-variant-numeric: tabular-nums; margin-top: 0.15rem; }
+    .kpi .k-sub { font-size: 0.74rem; color: var(--muted); }
+    .note { font-size: 0.83rem; color: var(--muted); margin-top: 0.6rem; }
+    .action-row { display: flex; gap: 0.5rem; align-items: center; margin-top: 0.75rem; flex-wrap: wrap; }
+    .btn-export {
+      padding: 0.42rem 0.82rem;
+      border-radius: 6px;
+      border: 1px solid var(--teal);
+      background: #fff;
+      color: var(--teal);
+      font-weight: 600;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .btn-export:hover { background: var(--ok-bg); }
     svg.chart { width: 100%; height: auto; display: block; }
     table {
       width: 100%;
@@ -170,7 +183,7 @@
   <div class="wrap">
     <h1>mea-validate — Neural MEA Power, Variance &amp; Leakage Calculator</h1>
     <p>
-      Empirical REML variance anchors from three strictly stratified preparations—Pavlinek et al. 2026 (human organoids, non-well 54.3%), US EPA ToxCast NFA (rat dev., 60.0%), and US EPA Kosnik 2020 (rat acute, 63.1% + empirical BIC batch×drug 0.301)—plus 4-level multi-site FDA ISTAND planning (<code>FDA-2025-D-6131</code> &amp; <code>DDT-IST-000074</code>).
+      Empirical REML variance anchors from three strictly stratified preparations—Pavlinek et al. 2026 (human organoids, median non-well 54.3%), US EPA ToxCast NFA (rat dev., 60.0%), and US EPA Kosnik 2020 (rat acute, 63.1% + empirical BIC batch&times;drug 0.301)—with asymmetric plate layouts, QC well dropout, multi-dose Dunnett multiplicity, and 4-level multi-site FDA ISTAND planning (<code>FDA-2025-D-6131</code> &amp; <code>DDT-IST-000074</code>).
       &nbsp;|&nbsp; <a href="https://github.com/lun-lun-lun-lun/mea-validate">GitHub Repository</a>
     </p>
   </div>
@@ -179,7 +192,7 @@
 <main class="wrap">
   <div class="tabs">
     <button class="tab-btn active" data-tab="power">1. Nested Power &amp; Type-I Error</button>
-    <button class="tab-btn" data-tab="panel">2. FDA §III.C–D Reference-Panel Precision</button>
+    <button class="tab-btn" data-tab="panel">2. FDA &sect;III.C&ndash;D Reference-Panel Precision</button>
     <button class="tab-btn" data-tab="ladder">3. 5-Rung Split-Leakage Ladder</button>
   </div>
 
@@ -190,7 +203,8 @@
         <h2>Experimental Design &amp; Variance Anchors</h2>
         <div class="presets">
           <button class="preset-btn" onclick="applyPreset('pavlinek')">Human Organoid (Pavlinek DPD-29)</button>
-          <button class="preset-btn" onclick="applyPreset('pavlinek_het')">Human + Donor×Drug (0.15)</button>
+          <button class="preset-btn" onclick="applyPreset('pavlinek_het')">Human + Donor&times;Drug (0.15)</button>
+          <button class="preset-btn" onclick="applyPreset('multidose_48w')">48-Well Multi-Dose (5 doses, 8v3w, 10% drop)</button>
           <button class="preset-btn" onclick="applyPreset('epa')">Rat Dev. (EPA NFA DIV-12)</button>
           <button class="preset-btn" onclick="applyPreset('kosnik_bic')">Rat Acute BIC (Kosnik 2020)</button>
           <button class="preset-btn" onclick="applyPreset('multisite')">Multi-Site ISTAND (4 Labs)</button>
@@ -200,9 +214,9 @@
         <div class="control">
           <label for="design">Treatment assignment</label>
           <select id="design">
-            <option value="within_plate">Within-plate paired (drug &amp; vehicle share each plate; L×K×P plates)</option>
-            <option value="between_plate">Between-plate, donor/date-paired (P drug + P veh plates/top; 2×L×K×P plates)</option>
-            <option value="unpaired_top">Unpaired top units / labs (2×L×K×P plates)</option>
+            <option value="within_plate">Within-plate paired (all D doses &amp; vehicle share each plate; L&times;K&times;P plates)</option>
+            <option value="between_plate">Between-plate, donor/date-paired (P veh + D&times;P drug plates/top; (D+1)&times;L&times;K&times;P plates)</option>
+            <option value="unpaired_top">Unpaired top units / labs ((D+1)&times;L&times;K&times;P plates)</option>
           </select>
         </div>
 
@@ -227,44 +241,84 @@
             <label for="P_sched">Unbalanced per-lab plates/donor P<sub>1</sub>,&hellip;,P<sub>L</sub> <span class="val" id="v_P_sched">balanced</span></label>
             <input type="text" id="P_sched" placeholder="Optional, e.g. 1, 1, 2, 4 (leave blank = balanced)" />
           </div>
-          <div class="note" id="sched-note" style="margin-top:0.25rem;">Uses exact Imhof (1961) heteroscedastic quadratic-form quadrature + REML/IVW precision comparison.</div>
-        </div>
-        <div class="control">
-          <label for="W">Wells per condition per plate (W) <span class="val" id="v_W">6</span></label>
-          <input type="range" id="W" min="1" max="24" step="1" value="6" />
-        </div>
-        <div class="control">
-          <label for="d">Effect size d (baseline SD units) <span class="val" id="v_d">1.00</span></label>
-          <input type="range" id="d" min="0.2" max="2.0" step="0.05" value="1.0" />
+          <div class="note" id="sched-note" style="margin-top:0.25rem;">Uses exact Imhof (1961) heteroscedastic quadratic-form quadrature + Oracle IVW upper bound.</div>
         </div>
 
-        <hr style="border:none;border-top:1px solid var(--border);margin:0.9rem 0;" />
+        <div class="row-2">
+          <div class="control">
+            <label for="W">Drug wells/plate (W<sub>trt</sub>) <span class="val" id="v_W">6</span></label>
+            <input type="range" id="W" min="1" max="24" step="1" value="6" />
+          </div>
+          <div class="control">
+            <label for="W_veh">Vehicle wells/plate (W<sub>veh</sub>) <span class="val" id="v_W_veh">6</span></label>
+            <input type="range" id="W_veh" min="1" max="24" step="1" value="6" />
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div class="control">
+            <label for="n_doses">Dose arms vs Veh (Dunnett D) <span class="val" id="v_n_doses">1</span></label>
+            <input type="range" id="n_doses" min="1" max="8" step="1" value="1" />
+          </div>
+          <div class="control">
+            <label for="dropout">QC well dropout <span class="val" id="v_dropout">0%</span></label>
+            <input type="range" id="dropout" min="0" max="0.30" step="0.02" value="0" />
+          </div>
+        </div>
+        <div id="dose-corr-box" class="control" style="display:none;">
+          <label for="dose_corr">Cross-dose donor/site sensitivity corr (&rho;<sub>int</sub>) <span class="val" id="v_dose_corr">0.00</span></label>
+          <input type="range" id="dose_corr" min="0" max="1" step="0.05" value="0" />
+        </div>
+
+        <div class="row-2">
+          <div class="control">
+            <label for="d">Effect size d (baseline SD) <span class="val" id="v_d">1.00</span></label>
+            <input type="range" id="d" min="0.2" max="2.0" step="0.05" value="1.0" />
+          </div>
+          <div class="control">
+            <label for="alpha">Two-sided &alpha; (FWER)</label>
+            <select id="alpha">
+              <option value="0.05" selected>0.05 (5%)</option>
+              <option value="0.01">0.01 (1%)</option>
+              <option value="0.005">0.005 (0.5%)</option>
+              <option value="0.001">0.001 (0.1%)</option>
+            </select>
+          </div>
+        </div>
+
+        <hr style="border:none;border-top:1px solid var(--border);margin:0.85rem 0;" />
         <div class="control">
-          <label for="vt">Variance: Donor / Culture date (σ²_top) <span class="val" id="v_vt">0.015</span></label>
+          <label for="vt">Variance: Donor / Culture date (&sigma;&sup2;<sub>top</sub>) <span class="val" id="v_vt">0.015</span></label>
           <input type="range" id="vt" min="0" max="0.80" step="0.001" value="0.015" />
         </div>
         <div class="control">
-          <label for="vm">Variance: Plate / Diff. batch (σ²_mid) <span class="val" id="v_vm">0.528</span></label>
+          <label for="vm">Variance: Plate / Diff. batch (&sigma;&sup2;<sub>mid</sub>) <span class="val" id="v_vm">0.528</span></label>
           <input type="range" id="vm" min="0" max="0.80" step="0.001" value="0.528" />
         </div>
         <div class="control">
-          <label for="vr">Variance: Within-plate well (σ²_well) <span class="val" id="v_vr">0.457</span></label>
+          <label for="vr">Variance: Within-plate well (&sigma;&sup2;<sub>well</sub>) <span class="val" id="v_vr">0.457</span></label>
           <input type="range" id="vr" min="0.05" max="1.00" step="0.001" value="0.457" />
         </div>
         <div class="control">
-          <label for="vi">Variance: Donor/Date × Drug heterogeneity <span class="val" id="v_vi">0.000</span></label>
+          <label for="vi">Variance: Donor/Date &times; Drug heterogeneity <span class="val" id="v_vi">0.000</span></label>
           <input type="range" id="vi" min="0" max="0.40" step="0.01" value="0.0" />
         </div>
         <div class="control">
-          <label for="vs">Variance: Inter-Lab / Site main effect (σ²_site) <span class="val" id="v_vs">0.000</span></label>
-          <input type="range" id="vs" min="0" max="0.40" step="0.01" value="0.0" />
+          <label for="trt_var_scale">Treated-well residual variance scale (&sigma;&sup2;<sub>trt</sub>/&sigma;&sup2;<sub>veh</sub>) <span class="val" id="v_trt_var_scale">1.00&times;</span></label>
+          <input type="range" id="trt_var_scale" min="1.0" max="6.0" step="0.25" value="1.0" />
         </div>
-        <div class="control">
-          <label for="vst">Variance: Inter-Lab × Drug heterogeneity (σ²_site×trt) <span class="val" id="v_vst">0.000</span></label>
-          <input type="range" id="vst" min="0" max="0.40" step="0.01" value="0.0" />
+        <div id="multisite-vc-box" style="display:none;">
+          <div class="control">
+            <label for="vs">Variance: Inter-Lab / Site main effect (&sigma;&sup2;<sub>site</sub>) <span class="val" id="v_vs">0.150</span></label>
+            <input type="range" id="vs" min="0" max="0.40" step="0.01" value="0.0" />
+          </div>
+          <div class="control">
+            <label for="vst">Variance: Inter-Lab &times; Drug heterogeneity (&sigma;&sup2;<sub>site&times;trt</sub>) <span class="val" id="v_vst">0.150</span></label>
+            <input type="range" id="vst" min="0" max="0.40" step="0.01" value="0.0" />
+          </div>
         </div>
         <p class="note">
-          All variance sliders are normalized by baseline total (σ²_site + σ²_top + σ²_mid + σ²_well) so effect size <em>d</em> matches <code>simulate_nested_power_cell</code> / <code>simulate_multisite_power_cell</code> in baseline SD units. Set <strong>L &ge; 2</strong> for 4-level multi-site FDA ISTAND planning. Two-sided α = 0.05.
+          Variances are normalized by baseline total (&sigma;&sup2;<sub>site</sub> + &sigma;&sup2;<sub>top</sub> + &sigma;&sup2;<sub>mid</sub> + &sigma;&sup2;<sub>well</sub>) so effect size <em>d</em> matches <code>simulate_nested_power_cell</code> / <code>simulate_multisite_power_cell</code> in baseline SD units. Set <strong>L &ge; 2</strong> for 4-level multi-site FDA ISTAND planning. When <strong>D &ge; 2</strong>, exact two-sided equicorrelated Dunnett critical values control FWER at &alpha;.
         </p>
       </div>
 
@@ -274,28 +328,32 @@
           <div class="kpis">
             <div class="kpi" id="kpi-power">
               <div class="k-label" id="lbl-power">Top-Level Power</div>
-              <div class="k-val" id="out-power">—</div>
-              <div class="k-sub" id="out-power-sub">df = K − 1</div>
+              <div class="k-val" id="out-power">&mdash;</div>
+              <div class="k-sub" id="out-power-sub">df = K &minus; 1</div>
             </div>
             <div class="kpi" id="kpi-naive">
               <div class="k-label" id="lbl-naive">Naive Well t-test Type-I</div>
-              <div class="k-val" id="out-naive">—</div>
+              <div class="k-val" id="out-naive">&mdash;</div>
               <div class="k-sub" id="out-naive-sub">Satterthwaite null (nominal = 5.0%)</div>
             </div>
             <div class="kpi">
-              <div class="k-label">Non-Well Variance Share</div>
-              <div class="k-val" id="out-icc">—</div>
-              <div class="k-sub">(σ²_top + σ²_mid) / σ²_total</div>
+              <div class="k-label" id="lbl-req">Min Units (80% / 90%)</div>
+              <div class="k-val" id="out-req">&mdash;</div>
+              <div class="k-sub" id="out-req-sub">Non-well ICC: &mdash;</div>
             </div>
             <div class="kpi">
               <div class="k-label">Total Plates &amp; Wells</div>
-              <div class="k-val" id="out-wells">—</div>
-              <div class="k-sub" id="out-wells-sub">K × P × W</div>
+              <div class="k-val" id="out-wells">&mdash;</div>
+              <div class="k-sub" id="out-wells-sub">K &times; P &times; W</div>
             </div>
           </div>
 
           <svg id="power-svg" class="chart" viewBox="0 0 640 315" aria-label="Power curve vs independent units"></svg>
           <p class="note" id="power-insight"></p>
+          <div class="action-row">
+            <button class="btn-export" type="button" onclick="copyProtocolJson()">Copy Protocol JSON (for SAP / ISTAND)</button>
+            <span class="note" id="copy-status" style="margin:0;"></span>
+          </div>
         </div>
       </div>
     </div>
@@ -305,7 +363,7 @@
   <section id="tab-panel" class="panel">
     <div class="grid-2">
       <div class="card">
-        <h2>Reference-Compound Validation Arm (FDA §III.C–D)</h2>
+        <h2>Reference-Compound Validation Arm (FDA &sect;III.C&ndash;D)</h2>
         <div class="presets">
           <button class="preset-btn" onclick="applyPanelPreset(3, 3)">HESI Negatives (3/3)</button>
           <button class="preset-btn" onclick="applyPanelPreset(10, 9)">HESI Positives (9/10)</button>
@@ -313,7 +371,7 @@
           <button class="preset-btn" onclick="applyPanelPreset(41, 35)">Kosnik S1 Pos (35/41)</button>
         </div>
         <div class="control">
-          <label for="Np">Compounds in arm (N_pos or N_neg) <span class="val" id="v_Np">10</span></label>
+          <label for="Np">Compounds in arm (N<sub>pos</sub> or N<sub>neg</sub>) <span class="val" id="v_Np">10</span></label>
           <input type="range" id="Np" min="3" max="80" step="1" value="10" />
         </div>
         <div class="control">
@@ -330,18 +388,18 @@
         <div class="kpis">
           <div class="kpi">
             <div class="k-label">Observed Rate</div>
-            <div class="k-val" id="out-rate">—</div>
-            <div class="k-sub" id="out-frac">—</div>
+            <div class="k-val" id="out-rate">&mdash;</div>
+            <div class="k-sub" id="out-frac">&mdash;</div>
           </div>
           <div class="kpi" id="kpi-cp">
             <div class="k-label">Clopper-Pearson 95% CI</div>
-            <div class="k-val" id="out-cp" style="font-size:1.2rem;">—</div>
-            <div class="k-sub" id="out-cp-w">Width = —</div>
+            <div class="k-val" id="out-cp" style="font-size:1.2rem;">&mdash;</div>
+            <div class="k-sub" id="out-cp-w">Width = &mdash;</div>
           </div>
           <div class="kpi">
             <div class="k-label">Wilson 95% CI</div>
-            <div class="k-val" id="out-wilson" style="font-size:1.2rem;">—</div>
-            <div class="k-sub" id="out-wilson-w">Width = —</div>
+            <div class="k-val" id="out-wilson" style="font-size:1.2rem;">&mdash;</div>
+            <div class="k-sub" id="out-wilson-w">Width = &mdash;</div>
           </div>
         </div>
         <svg id="panel-svg" class="chart" viewBox="0 0 640 280" aria-label="Reference panel CI width chart"></svg>
@@ -353,9 +411,9 @@
   <!-- TAB 3: LEAKAGE LADDER -->
   <section id="tab-ladder" class="panel">
     <div class="card">
-      <h2>Verified 5-Rung MEA Split-Leakage Audit (v0.2.0 Audited Results)</h2>
+      <h2>Verified 5-Rung MEA Split-Leakage Audit (Audited Results)</h2>
       <p class="note" style="margin-top:0;margin-bottom:0.85rem;">
-        Summary of verified Macro-AUROC across 5 public neural MEA pharmacology datasets (<code>LogReg_L2</code> and <code>RandomForest</code>, each with its own unit-preserving label-permutation null). Notice how random time-window splits produce extreme AUROC even on <strong>completely scrambled labels</strong>, why pooled OOF vs within-culture fold AUROC must be reported together on Lonardoni, and why label-free plate normalization must be separated from Vehicle-labeled plate z-scoring on HighDose vs Vehicle tasks.
+        Summary of verified Macro-AUROC across 5 public neural MEA pharmacology datasets (<code>LogReg_L2</code> and <code>RandomForest</code>, each with its own unit-preserving label-permutation null; note that large-N tables use 100 permutations for LogReg and 20 for RF/SVM [min p = 0.048], Lonardoni uses exact 2<sup>U</sup> enumeration, and Kapucu Rung 5 uses 1,000 permutations for all 3 classifiers). Operationalizes anti-leakage validation for AI-driven NAMs under the Jan 2025 FDA AI Credibility Draft Guidance (<code>FDA-2024-D-4689</code>) alongside March 2026 CDER NAMs (<code>FDA-2025-D-6131</code>).
       </p>
       <div style="overflow-x:auto;">
         <table id="ladder-table">
@@ -371,7 +429,7 @@
           </thead>
           <tbody id="ladder-tbody">
             <tr>
-              <td><strong>Lonardoni 2018 BIC</strong> (4,096-ch CMOS, 4 cultures, 180×30 s)</td>
+              <td><strong>Lonardoni 2018 BIC</strong> (4,096-ch CMOS, 4 cultures, 180&times;30 s)</td>
               <td><span class="badge leak">Rung 1: Window Random</span></td>
               <td class="num">0.966</td>
               <td class="num">0.972</td>
@@ -384,15 +442,15 @@
               <td class="num">0.653 (fold 0.935)</td>
               <td class="num">0.649 (fold 0.782)</td>
               <td class="num">0.504 / 0.461 (exact 2<sup>4</sup>, p=0.25 / 0.38)</td>
-              <td>Pooled OOF drops −0.31 due to baseline offset; within-culture ranking stays 0.935</td>
+              <td>Pooled OOF drops &minus;0.31 due to baseline offset; within-culture ranking stays 0.935</td>
             </tr>
             <tr>
-              <td><strong>Lonardoni 2018 APV</strong> (2 cultures, 166×30 s, 7021/7022 Hz)</td>
+              <td><strong>Lonardoni 2018 APV</strong> (2 cultures, 166&times;30 s, 7021/7022 Hz)</td>
               <td><span class="badge leak">Rung 1: Window Random</span></td>
               <td class="num">1.000</td>
               <td class="num">1.000</td>
               <td class="num">0.992 / 1.000 (exact 2<sup>2</sup>, p=0.50 / 1.00)</td>
-              <td>Permuted null hits 0.992–1.000</td>
+              <td>Permuted null hits 0.992&ndash;1.000</td>
             </tr>
             <tr>
               <td><strong>Lonardoni 2018 APV</strong> (2 cultures)</td>
@@ -403,7 +461,7 @@
               <td>Uncalibrated across cultures (OOF 0.659) despite 1.000 within-culture ranking</td>
             </tr>
             <tr>
-              <td><strong>Kapucu 2022 Rat</strong> (6 drugs, 42 wells, 2,520×30 s)</td>
+              <td><strong>Kapucu 2022 Rat</strong> (6 drugs, 42 wells, 2,520&times;30 s)</td>
               <td><span class="badge leak">Rung 1: Window Random</span></td>
               <td class="num">0.900</td>
               <td class="num">0.954</td>
@@ -411,15 +469,15 @@
               <td>RF hits 0.913 AUROC on completely scrambled well labels</td>
             </tr>
             <tr>
-              <td><strong>Kapucu 2022 Rat</strong> (6 drugs, 42 wells, 60×30 s)</td>
+              <td><strong>Kapucu 2022 Rat</strong> (6 drugs, 42 wells, 60&times;30 s)</td>
               <td><span class="badge clean">Rung 2: Well Held-Out</span></td>
               <td class="num">0.793</td>
               <td class="num">0.770</td>
               <td class="num">0.479 / 0.466 (p=0.010 / 0.048)</td>
-              <td>Null returns to true chance (~0.47); −0.11 to −0.18 drop</td>
+              <td>Null returns to true chance (~0.47); &minus;0.11 to &minus;0.18 drop</td>
             </tr>
             <tr>
-              <td><strong>Kapucu 2022 hPSC</strong> (6 drugs, 24 wells, 1,440×30 s)</td>
+              <td><strong>Kapucu 2022 hPSC</strong> (6 drugs, 24 wells, 1,440&times;30 s)</td>
               <td><span class="badge leak">Rung 1: Window Random</span></td>
               <td class="num">0.938</td>
               <td class="num">0.968</td>
@@ -427,7 +485,7 @@
               <td>RF hits 0.936 AUROC on pure noise</td>
             </tr>
             <tr>
-              <td><strong>Kapucu 2022 hPSC</strong> (6 drugs, 24 wells, 60×30 s)</td>
+              <td><strong>Kapucu 2022 hPSC</strong> (6 drugs, 24 wells, 60&times;30 s)</td>
               <td><span class="badge clean">Rung 2: Well Held-Out</span></td>
               <td class="num">0.824</td>
               <td class="num">0.850</td>
@@ -456,7 +514,7 @@
               <td class="num">0.747</td>
               <td class="num">0.737</td>
               <td class="num">0.499 / 0.482 (p=0.010 / 0.048)</td>
-              <td>Cross-date drop −0.057 RF vs well-random (0.794)</td>
+              <td>Cross-date drop &minus;0.057 RF vs well-random (0.794)</td>
             </tr>
             <tr>
               <td><strong>EPA NFA HighDose vs Veh</strong> (<strong>label-free</strong> plate robust Z)</td>
@@ -464,7 +522,7 @@
               <td class="num">0.801</td>
               <td class="num">0.831</td>
               <td class="num">0.498 / 0.475 (p=0.010 / 0.048)</td>
-              <td><strong>+0.094 leakage-free RF lift</strong>; Well→Date drop shrinks to −0.016</td>
+              <td><strong>+0.094 leakage-free RF lift</strong>; Well&rarr;Date drop shrinks to &minus;0.016</td>
             </tr>
             <tr>
               <td><strong>EPA NFA HighDose vs Veh</strong> (<code>z.val</code> Vehicle-centered audit)</td>
@@ -496,7 +554,7 @@
               <td class="num">0.839</td>
               <td class="num">0.890</td>
               <td class="num">0.487 / 0.477 (p=0.010 / 0.024)</td>
-              <td>Plate holdout leaks chem ID (null 0.60–0.65); chem holdout restores 0.48 null</td>
+              <td>Plate holdout leaks chem ID (null 0.60&ndash;0.65); chem holdout restores 0.48 null</td>
             </tr>
             <tr>
               <td><strong>Kapucu Rat &rarr; Human</strong> (spike wells, raw vs baseline log-ratio, 1k perms)</td>
@@ -530,11 +588,11 @@
 </main>
 
 <footer>
-  mea-validate v0.2.0 &middot; <a href="https://doi.org/10.5281/zenodo.25409065" style="color:inherit;">DOI: 10.5281/zenodo.25409065</a> &middot; MIT License &middot; Audited empirical benchmarks &amp; exact statistical calculators
+  mea-validate v0.3.0 &middot; <a href="https://doi.org/10.5281/zenodo.25409065" style="color:inherit;">DOI: 10.5281/zenodo.25409065</a> &middot; MIT License &middot; Audited empirical benchmarks &amp; exact statistical calculators
 </footer>
 
 <script>
-// --- Math helpers (exact normal CDF, log-gamma, regularized incomplete beta, Student-t quantile & power) ---
+// --- Math helpers (exact normal CDF, log-gamma, regularized incomplete beta, Student-t, Dunnett & Imhof) ---
 function erf(x) {
   const s = x < 0 ? -1 : 1;
   x = Math.abs(x);
@@ -615,16 +673,156 @@ function tCritTwoSided(df, alpha = 0.05) {
   return 0.5 * (lo + hi);
 }
 
+// 20-point exact Gauss-Hermite nodes (z = sqrt(2)*x) and weights (w / sqrt(pi)) for N(0,1)
+const GH20_Z = [
+  -7.619048541679759, -6.510590157013655, -5.578738805893201, -4.734581334046055,
+  -3.943967350657316, -3.18901481655339,  -2.458663611172368, -1.745247320814127,
+  -1.042945348802751, -0.346964157081356,  0.346964157081356,  1.042945348802751,
+   1.745247320814127,  2.458663611172368,  3.18901481655339,   3.943967350657316,
+   4.734581334046055,  5.578738805893201,  6.510590157013655,  7.619048541679759
+];
+const GH20_W = [
+  1.257800672437923e-13, 2.482062362315176e-10, 6.127490259982928e-08, 4.402121090230851e-06,
+  0.0001288262799619293, 0.00183010313108049,   0.01399783744710102,   0.0615063720639769,
+  0.161739333984,        0.2607930634495549,    0.2607930634495549,    0.161739333984,
+  0.0615063720639769,    0.01399783744710102,   0.00183010313108049,   0.0001288262799619293,
+  4.402121090230851e-06, 6.127490259982928e-08, 2.482062362315176e-10, 1.257800672437923e-13
+];
+
+// Exact two-sided equicorrelated Dunnett critical value (matches scipy.stats.dunnett to <1e-4)
+function dunnettCritTwoSided(nDoses, df, rho = 0.5, alpha = 0.05) {
+  if (df <= 0) return NaN;
+  if (nDoses <= 1) return tCritTwoSided(df, alpha);
+  const target = 1.0 - alpha;
+  const sr = Math.sqrt(Math.max(0.0, Math.min(0.9999, rho)));
+  const s1mr = Math.sqrt(Math.max(1e-6, 1.0 - rho));
+
+  const sNodes = [], sWeights = [];
+  if (df > 5000) {
+    sNodes.push(1.0); sWeights.push(1.0);
+  } else {
+    const Ns = 80, zMin = -18.0, zMax = 8.0, h = (zMax - zMin) / Ns;
+    const halfDf = 0.5 * df;
+    const logNorm = halfDf * Math.log(halfDf) - logGamma(halfDf);
+    let wSum = 0.0;
+    for (let i = 0; i < Ns; i++) {
+      const z = zMin + (i + 0.5) * h;
+      const u = Math.exp(z);
+      const lp = logNorm + halfDf * z - halfDf * u;
+      if (lp < -700) continue;
+      const w = Math.exp(lp) * h;
+      sNodes.push(Math.sqrt(u));
+      sWeights.push(w);
+      wSum += w;
+    }
+    for (let i = 0; i < sWeights.length; i++) sWeights[i] /= wSum;
+  }
+
+  function probWithin(c) {
+    let total = 0.0;
+    for (let i = 0; i < sNodes.length; i++) {
+      const cs = c * sNodes[i];
+      let inner = 0.0;
+      for (let j = 0; j < GH20_Z.length; j++) {
+        const z0 = sr * GH20_Z[j];
+        const diff = Math.max(0.0, normCdf((cs - z0) / s1mr) - normCdf((-cs - z0) / s1mr));
+        inner += GH20_W[j] * Math.pow(diff, nDoses);
+      }
+      total += sWeights[i] * inner;
+    }
+    return total;
+  }
+
+  let lo = tCritTwoSided(df, alpha);
+  let hi = tCritTwoSided(df, alpha / nDoses) * 1.05;
+  while (probWithin(hi) < target && hi < 1e7) hi *= 1.5;
+  for (let iter = 0; iter < 50; iter++) {
+    const mid = 0.5 * (lo + hi);
+    if (probWithin(mid) < target) lo = mid; else hi = mid;
+  }
+  return 0.5 * (lo + hi);
+}
+
+// Exact two-sided equicorrelated Dunnett disjunctive power P(max_{1<=d<=D} |T_d| > c)
+function dunnettDisjunctivePower(ncps, df, rho = 0.5, alpha = 0.05, critOverride = null) {
+  const D = ncps.length;
+  if (D < 1 || df <= 0) return NaN;
+  const c = critOverride !== null ? critOverride : dunnettCritTwoSided(D, df, rho, alpha);
+  if (!Number.isFinite(c)) return NaN;
+  const sr = Math.sqrt(Math.max(0.0, Math.min(0.9999, rho)));
+  const s1mr = Math.sqrt(Math.max(1e-6, 1.0 - rho));
+
+  const sNodes = [], sWeights = [];
+  if (df > 5000) {
+    sNodes.push(1.0); sWeights.push(1.0);
+  } else {
+    const Ns = 80, zMin = -18.0, zMax = 8.0, h = (zMax - zMin) / Ns;
+    const halfDf = 0.5 * df;
+    const logNorm = halfDf * Math.log(halfDf) - logGamma(halfDf);
+    let wSum = 0.0;
+    for (let i = 0; i < Ns; i++) {
+      const z = zMin + (i + 0.5) * h;
+      const u = Math.exp(z);
+      const lp = logNorm + halfDf * z - halfDf * u;
+      if (lp < -700) continue;
+      const w = Math.exp(lp) * h;
+      sNodes.push(Math.sqrt(u));
+      sWeights.push(w);
+      wSum += w;
+    }
+    for (let i = 0; i < sWeights.length; i++) sWeights[i] /= wSum;
+  }
+
+  let probWithin = 0.0;
+  for (let i = 0; i < sNodes.length; i++) {
+    const cs = c * sNodes[i];
+    let inner = 0.0;
+    for (let j = 0; j < GH20_Z.length; j++) {
+      const z0 = sr * GH20_Z[j];
+      let prod = 1.0;
+      for (let dIdx = 0; dIdx < D; dIdx++) {
+        const mu = ncps[dIdx];
+        const diff = Math.max(0.0, normCdf((cs - z0 - mu) / s1mr) - normCdf((-cs - z0 - mu) / s1mr));
+        prod *= diff;
+      }
+      inner += GH20_W[j] * prod;
+    }
+    probWithin += sWeights[i] * inner;
+  }
+  return Math.min(1.0, Math.max(0.0, 1.0 - probWithin));
+}
+
+// Exact truncated-Binomial expectation E[1 / B | B >= 1] for W wells with QC dropout q
+// (smoothly linearly interpolated between floor(W) and ceil(W) for fractional average counts)
+function expectedInvSurvivingWells(W, q) {
+  if (q <= 0 || W <= 1) return 1.0 / Math.max(W, 1);
+  if (!Number.isInteger(W)) {
+    const wLo = Math.floor(W);
+    const wHi = Math.ceil(W);
+    const frac = W - wLo;
+    return (1.0 - frac) * expectedInvSurvivingWells(wLo, q) + frac * expectedInvSurvivingWells(wHi, q);
+  }
+  const p = 1.0 - q;
+  const p0 = Math.pow(q, W);
+  if (1.0 - p0 < 1e-12) return 1.0;
+  let binom = p0, acc = 0.0;
+  for (let k = 1; k <= W; k++) {
+    binom = binom * ((W - k + 1) / k) * (p / q);
+    acc += binom / k;
+  }
+  return acc / (1.0 - p0);
+}
+
 // High-accuracy numerical quadrature for two-sided noncentral-t power (<5e-6 error even at df=1)
-function noncentralTPower(ncp, df, alpha = 0.05) {
+function noncentralTPower(ncp, df, alpha = 0.05, critOverride = null) {
   if (df < 1) return NaN;
-  const tc = tCritTwoSided(df, alpha);
+  const tc = critOverride !== null ? critOverride : tCritTwoSided(df, alpha);
   const zMin = -24.0, zMax = 10.0, N = 340;
   const h = (zMax - zMin) / N;
   const logNorm = (df / 2) * Math.log(df / 2) - logGamma(df / 2);
   let sum = 0, wsum = 0;
   for (let i = 0; i < N; i++) {
-    const z = zMin + (i + 0.5) * h; // log(u) where u = chi2_df / df
+    const z = zMin + (i + 0.5) * h;
     const u = Math.exp(z);
     const lp = logNorm + (df / 2) * z - (df / 2) * u;
     if (lp < -700) continue;
@@ -637,74 +835,226 @@ function noncentralTPower(ncp, df, alpha = 0.05) {
   return wsum > 0 ? Math.min(1, Math.max(0, sum / wsum)) : NaN;
 }
 
-function computeCellPower(K, P, W, d, vt, vm, vr, vi, design, alpha = 0.05) {
-  const tot = vt + vm + vr;
-  const vTop = vt / tot, vMid = vm / tot, vRes = vr / tot, vInt = vi / tot;
+// Exact Binomial PMF P(Bin(n, p) = k)
+function binomPmf(n, k, p) {
+  if (k < 0 || k > n) return 0.0;
+  if (p <= 0.0) return k === 0 ? 1.0 : 0.0;
+  if (p >= 1.0) return k === n ? 1.0 : 0.0;
+  const logC = logGamma(n + 1) - logGamma(k + 1) - logGamma(n - k + 1);
+  return Math.exp(logC + k * Math.log(p) + (n - k) * Math.log(1.0 - p));
+}
 
-  let power, dfTop, trueVar0, totalPlates;
+function computeCellPower(K, P, W, d, vt, vm, vr, vi, design, alpha = 0.05, opts = {}) {
+  const Wtrt = W;
+  const Wveh = opts.Wveh !== undefined ? opts.Wveh : W;
+  const dropout = opts.dropout !== undefined ? opts.dropout : 0.0;
+  const nDoses = opts.nDoses !== undefined ? opts.nDoses : 1;
+  const doseCorr = opts.doseCorr !== undefined ? opts.doseCorr : 0.0;
+  const trtVarScale = opts.trtVarScale !== undefined ? Math.max(1e-6, Number(opts.trtVarScale)) : 1.0;
+  const rIc = nDoses > 1 ? Math.max(0.0, Math.min(1.0, doseCorr)) : 0.0;
+
+  const tot = vt + vm + vr;
+  const vTop = vt / tot, vMid = vm / tot, vRes = vr / tot, vResT = vRes * trtVarScale, vInt = vi / tot;
+  const invWt = expectedInvSurvivingWells(Wtrt, dropout);
+  const invWv = expectedInvSurvivingWells(Wveh, dropout);
+
+  // Exact arm/plate/cluster survival probabilities under independent well QC dropout q
+  const pArmT = dropout > 0 ? (1.0 - Math.pow(dropout, Wtrt)) : 1.0;
+  const pArmV = dropout > 0 ? (1.0 - Math.pow(dropout, Wveh)) : 1.0;
+
+  const poolDf = (dfRaw, rho, isPaired = true) => {
+    if (nDoses <= 1) return dfRaw;
+    if (isPaired) return (dfRaw * nDoses) / (1.0 + (nDoses - 1.0) * rho * rho);
+    const oneMR = 1.0 - rho;
+    return (dfRaw * nDoses * (rho * rho + oneMR * oneMR)) / Math.max(nDoses * rho * rho + oneMR * oneMR, 1e-12);
+  };
+  const rampFactors = nDoses > 1 ? Array.from({ length: nDoses }, (_, i) => i / (nDoses - 1)) : [1.0];
+
+  let power, disjunctivePower = NaN, dfTop, dfPool, trueVar0, totalPlates, wellsPerPlate, rhoDunnett = 0.5, clusterLossProb = 0.0;
   if (design === "within_plate") {
     totalPlates = K * P;
-    const varDiff = vInt + (2 * vRes) / (P * W);
+    wellsPerPlate = Wveh + nDoses * Wtrt;
+    const pPlate = pArmT * pArmV;
+    const pDon = 1.0 - Math.pow(1.0 - pPlate, P);
+    const invP = expectedInvSurvivingWells(P, 1.0 - pPlate);
+    const varDiff = vInt + (vResT * invWt + vRes * invWv) * invP;
     trueVar0 = varDiff / K;
     dfTop = K - 1;
-    power = noncentralTPower(d / Math.sqrt(trueVar0), dfTop, alpha);
+    rhoDunnett = Math.min(0.99, Math.max(0.0, (rIc * vInt + vRes * invWv * invP) / Math.max(varDiff, 1e-18)));
+    dfPool = poolDf(dfTop, rhoDunnett, true);
+
+    if (pDon < 0.9999 && K >= 2) {
+      let wSum = 0.0, pSum = 0.0, dSum = 0.0;
+      for (let ks = 2; ks <= K; ks++) {
+        const pk = binomPmf(K, ks, pDon);
+        if (pk < 1e-12) continue;
+        const dfk = poolDf(ks - 1, rhoDunnett, true);
+        const ck = nDoses > 1 ? dunnettCritTwoSided(nDoses, dfk, rhoDunnett, alpha) : tCritTwoSided(dfk, alpha);
+        const ncp = d / Math.sqrt(Math.max(varDiff / ks, 1e-18));
+        const pw = noncentralTPower(ncp, dfk, alpha, ck);
+        const dpw = nDoses > 1 ? dunnettDisjunctivePower(rampFactors.map(f => f * ncp), dfk, rhoDunnett, alpha, ck) : pw;
+        wSum += pk;
+        pSum += pk * pw;
+        dSum += pk * dpw;
+      }
+      clusterLossProb = Math.max(0.0, 1.0 - wSum);
+      power = wSum > 1e-12 ? (pSum / wSum) : NaN;
+      disjunctivePower = wSum > 1e-12 ? (dSum / wSum) : NaN;
+    } else {
+      const critVal0 = nDoses > 1 ? dunnettCritTwoSided(nDoses, dfPool, rhoDunnett, alpha) : tCritTwoSided(dfPool, alpha);
+      const ncp0 = d / Math.sqrt(Math.max(trueVar0, 1e-18));
+      power = noncentralTPower(ncp0, dfPool, alpha, critVal0);
+      disjunctivePower = nDoses > 1 ? dunnettDisjunctivePower(rampFactors.map(f => f * ncp0), dfPool, rhoDunnett, alpha, critVal0) : power;
+    }
   } else if (design === "between_plate") {
-    totalPlates = 2 * K * P;
-    const varDiff = vInt + (2 * vMid) / P + (2 * vRes) / (P * W);
+    totalPlates = (nDoses + 1) * K * P;
+    wellsPerPlate = Math.max(Wveh, Wtrt);
+    const pDonV = 1.0 - Math.pow(1.0 - pArmV, P);
+    const pDonT = 1.0 - Math.pow(1.0 - pArmT, P);
+    const pDon = pDonV * pDonT;
+    const invPv = expectedInvSurvivingWells(P, 1.0 - pArmV);
+    const invPt = expectedInvSurvivingWells(P, 1.0 - pArmT);
+    const varDiff = vInt + vMid * (invPv + invPt) + vResT * invWt * invPt + vRes * invWv * invPv;
     trueVar0 = varDiff / K;
     dfTop = K - 1;
-    power = noncentralTPower(d / Math.sqrt(trueVar0), dfTop, alpha);
+    rhoDunnett = Math.min(0.99, Math.max(0.0, (rIc * vInt + vMid * invPv + vRes * invWv * invPv) / Math.max(varDiff, 1e-18)));
+    dfPool = poolDf(dfTop, rhoDunnett, true);
+
+    if (pDon < 0.9999 && K >= 2) {
+      let wSum = 0.0, pSum = 0.0, dSum = 0.0;
+      for (let ks = 2; ks <= K; ks++) {
+        const pk = binomPmf(K, ks, pDon);
+        if (pk < 1e-12) continue;
+        const dfk = poolDf(ks - 1, rhoDunnett, true);
+        const ck = nDoses > 1 ? dunnettCritTwoSided(nDoses, dfk, rhoDunnett, alpha) : tCritTwoSided(dfk, alpha);
+        const ncp = d / Math.sqrt(Math.max(varDiff / ks, 1e-18));
+        const pw = noncentralTPower(ncp, dfk, alpha, ck);
+        const dpw = nDoses > 1 ? dunnettDisjunctivePower(rampFactors.map(f => f * ncp), dfk, rhoDunnett, alpha, ck) : pw;
+        wSum += pk;
+        pSum += pk * pw;
+        dSum += pk * dpw;
+      }
+      clusterLossProb = Math.max(0.0, 1.0 - wSum);
+      power = wSum > 1e-12 ? (pSum / wSum) : NaN;
+      disjunctivePower = wSum > 1e-12 ? (dSum / wSum) : NaN;
+    } else {
+      const critVal0 = nDoses > 1 ? dunnettCritTwoSided(nDoses, dfPool, rhoDunnett, alpha) : tCritTwoSided(dfPool, alpha);
+      const ncp0 = d / Math.sqrt(Math.max(trueVar0, 1e-18));
+      power = noncentralTPower(ncp0, dfPool, alpha, critVal0);
+      disjunctivePower = nDoses > 1 ? dunnettDisjunctivePower(rampFactors.map(f => f * ncp0), dfPool, rhoDunnett, alpha, critVal0) : power;
+    }
   } else {
-    // unpaired_top: K vehicle top units + K separate drug top units
-    totalPlates = 2 * K * P;
-    const v0 = vTop + vMid / P + vRes / (P * W);
-    const v1 = v0 + vInt;
+    totalPlates = (nDoses + 1) * K * P;
+    wellsPerPlate = Math.max(Wveh, Wtrt);
+    const pDonV = 1.0 - Math.pow(1.0 - pArmV, P);
+    const pDonT = 1.0 - Math.pow(1.0 - pArmT, P);
+    const invPv = expectedInvSurvivingWells(P, 1.0 - pArmV);
+    const invPt = expectedInvSurvivingWells(P, 1.0 - pArmT);
+    const v0 = vTop + vMid * invPv + vRes * invWv * invPv;
+    const v1 = vTop + vInt + vMid * invPt + vResT * invWt * invPt;
     trueVar0 = (v0 + v1) / K;
     dfTop = ((v0 + v1) * (v0 + v1)) / ((v0 * v0 + v1 * v1) / Math.max(K - 1, 1));
-    power = noncentralTPower(d / Math.sqrt(trueVar0), dfTop, alpha);
+    rhoDunnett = Math.min(0.99, Math.max(0.0, v0 / Math.max(v0 + v1, 1e-18)));
+    dfPool = poolDf(dfTop, rhoDunnett, false);
+
+    if ((pDonV < 0.9999 || pDonT < 0.9999) && K >= 2) {
+      let wSum = 0.0, pSum = 0.0, dSum = 0.0;
+      for (let k0 = 2; k0 <= K; k0++) {
+        const pk0 = binomPmf(K, k0, pDonV);
+        if (pk0 < 1e-10) continue;
+        for (let k1 = 2; k1 <= K; k1++) {
+          const pk1 = binomPmf(K, k1, pDonT);
+          const pk = pk0 * pk1;
+          if (pk < 1e-12) continue;
+          const s0 = v0 / k0, s1 = v1 / k1;
+          const dfk0 = ((s0 + s1) * (s0 + s1)) / ((s0 * s0) / (k0 - 1) + (s1 * s1) / (k1 - 1));
+          const dfk = poolDf(dfk0, rhoDunnett, false);
+          const ck = nDoses > 1 ? dunnettCritTwoSided(nDoses, dfk, rhoDunnett, alpha) : tCritTwoSided(dfk, alpha);
+          const ncp = d / Math.sqrt(Math.max(s0 + s1, 1e-18));
+          const pw = noncentralTPower(ncp, dfk, alpha, ck);
+          const dpw = nDoses > 1 ? dunnettDisjunctivePower(rampFactors.map(f => f * ncp), dfk, rhoDunnett, alpha, ck) : pw;
+          wSum += pk;
+          pSum += pk * pw;
+          dSum += pk * dpw;
+        }
+      }
+      clusterLossProb = Math.max(0.0, 1.0 - wSum);
+      power = wSum > 1e-12 ? (pSum / wSum) : NaN;
+      disjunctivePower = wSum > 1e-12 ? (dSum / wSum) : NaN;
+    } else {
+      const critVal0 = nDoses > 1 ? dunnettCritTwoSided(nDoses, dfPool, rhoDunnett, alpha) : tCritTwoSided(dfPool, alpha);
+      const ncp0 = d / Math.sqrt(Math.max(trueVar0, 1e-18));
+      power = noncentralTPower(ncp0, dfPool, alpha, critVal0);
+      disjunctivePower = nDoses > 1 ? dunnettDisjunctivePower(rampFactors.map(f => f * ncp0), dfPool, rhoDunnett, alpha, critVal0) : power;
+    }
   }
 
-  // Exact finite-sample Satterthwaite analytical approximation for naive well-level Welch t-test Type-I error
-  const M = K * P * W;
-  let naiveType1 = NaN;
-  if (M > 1) {
-    const es2Veh = ((K - 1) * P * W * vTop + (K * P - 1) * W * vMid + (M - 1) * vRes) / (M - 1);
-    const es2Trt = es2Veh + ((K - 1) * P * W * vInt) / (M - 1);
-    const eNaiveSe2 = (es2Veh + es2Trt) / M;
+  const critVal = nDoses > 1 ? dunnettCritTwoSided(nDoses, dfPool, rhoDunnett, alpha) : tCritTwoSided(dfPool, alpha);
 
-    const cTopV = P * W * vTop + W * vMid + vRes;
-    const cTopT = P * W * (vTop + vInt) + W * vMid + vRes;
-    const cMid = W * vMid + vRes;
-    const cRes = vRes;
+  // Finite-sample Satterthwaite analytical approximation for naive well-level Welch t-test Type-I error
+  const WtEff = Math.max(Wtrt * (1.0 - dropout), 1.0);
+  const WvEff = Math.max(Wveh * (1.0 - dropout), 1.0);
+  const Mt = K * P * WtEff;
+  const Mv = K * P * WvEff;
+  let naiveType1 = NaN;
+  if (Mt > 1 && Mv > 1) {
+    const es2Veh = ((K - 1) * P * WvEff * vTop + (K * P - 1) * WvEff * vMid + (Mv - 1) * vRes) / (Mv - 1);
+    const es2Trt = ((K - 1) * P * WtEff * (vTop + vInt) + (K * P - 1) * WtEff * vMid + (Mt - 1) * vResT) / (Mt - 1);
+    const eNaiveSe2 = es2Veh / Mv + es2Trt / Mt;
+
+    const cTopV = (P * WvEff * vTop + WvEff * vMid + vRes) / (Mv * (Mv - 1));
+    const cTopT = (P * WtEff * (vTop + vInt) + WtEff * vMid + vResT) / (Mt * (Mt - 1));
+    const cMidV = (WvEff * vMid + vRes) / (Mv * (Mv - 1));
+    const cMidT = (WtEff * vMid + vResT) / (Mt * (Mt - 1));
+    const cResV = vRes / (Mv * (Mv - 1));
+    const cResT = vResT / (Mt * (Mt - 1));
     const dfT = Math.max(K - 1, 0);
     const dfM = Math.max(K * (P - 1), 0);
-    const dfR = Math.max(K * P * (W - 1), 0);
+    const dfRV = Math.max(K * P * (WvEff - 1), 0);
+    const dfRT = Math.max(K * P * (WtEff - 1), 0);
 
-    let varSsTop, varSsMid;
+    let varSeTop, varSeMid;
     if (design === "within_plate") {
-      const covTop = P * W * vTop + W * vMid;
-      const covMid = W * vMid;
-      varSsTop = 2 * dfT * (cTopV * cTopV + cTopT * cTopT + 2 * covTop * covTop);
-      varSsMid = 2 * dfM * (2 * cMid * cMid + 2 * covMid * covMid);
+      const covTop = (P * Math.sqrt(WvEff * WtEff) * vTop + Math.sqrt(WvEff * WtEff) * vMid) / Math.sqrt(Mv * (Mv - 1) * Mt * (Mt - 1));
+      const covMid = (Math.sqrt(WvEff * WtEff) * vMid) / Math.sqrt(Mv * (Mv - 1) * Mt * (Mt - 1));
+      varSeTop = 2 * dfT * (cTopV * cTopV + cTopT * cTopT + 2 * covTop * covTop);
+      varSeMid = 2 * dfM * (cMidV * cMidV + cMidT * cMidT + 2 * covMid * covMid);
     } else if (design === "between_plate") {
-      const covTop = P * W * vTop;
-      varSsTop = 2 * dfT * (cTopV * cTopV + cTopT * cTopT + 2 * covTop * covTop);
-      varSsMid = 2 * dfM * (2 * cMid * cMid);
+      const covTop = (P * Math.sqrt(WvEff * WtEff) * vTop) / Math.sqrt(Mv * (Mv - 1) * Mt * (Mt - 1));
+      varSeTop = 2 * dfT * (cTopV * cTopV + cTopT * cTopT + 2 * covTop * covTop);
+      varSeMid = 2 * dfM * (cMidV * cMidV + cMidT * cMidT);
     } else {
-      varSsTop = 2 * dfT * (cTopV * cTopV + cTopT * cTopT);
-      varSsMid = 2 * dfM * (2 * cMid * cMid);
+      varSeTop = 2 * dfT * (cTopV * cTopV + cTopT * cTopT);
+      varSeMid = 2 * dfM * (cMidV * cMidV + cMidT * cMidT);
     }
-    const varSsRes = 2 * dfR * (2 * cRes * cRes);
-    const meanSsSum = (M - 1) * (es2Veh + es2Trt);
-    const dfEff = Math.max((2 * meanSsSum * meanSsSum) / Math.max(varSsTop + varSsMid + varSsRes, 1e-18), 1.0);
+    const varSeRes = 2 * dfRV * cResV * cResV + 2 * dfRT * cResT * cResT;
+    const dfEff = Math.max((2 * eNaiveSe2 * eNaiveSe2) / Math.max(varSeTop + varSeMid + varSeRes, 1e-24), 1.0);
 
-    const tCritNaive = tCritTwoSided(Math.max(2 * M - 2, 1), alpha);
+    const dfWelchNom = Math.max(
+      (eNaiveSe2 * eNaiveSe2) / ((es2Veh / Mv) ** 2 / Math.max(Mv - 1, 1) + (es2Trt / Mt) ** 2 / Math.max(Mt - 1, 1)),
+      1.0
+    );
+    const tCritNaive = tCritTwoSided(dfWelchNom, alpha);
     const vif = trueVar0 / Math.max(eNaiveSe2, 1e-18);
     const thresh = tCritNaive / Math.sqrt(Math.max(vif, 1e-18));
     naiveType1 = 2 * (1 - tCdf(thresh, dfEff));
   }
 
-  return { power, dfTop, naiveType1, iccNonWell: vTop + vMid, totalPlates, totalWells: M };
+  return {
+    power,
+    disjunctivePower,
+    dfTop,
+    dfPool,
+    critVal,
+    rhoDunnett,
+    clusterLossProb,
+    naiveType1,
+    iccNonWell: vTop + vMid,
+    totalPlates,
+    wellsPerPlate,
+    totalWells: K * P * Wtrt,
+    totalWellsVeh: K * P * Wveh,
+  };
 }
 
 // Cyclic Jacobi eigensolver for real symmetric n x n matrices (n <= 24), accurate to <1e-13
@@ -712,7 +1062,7 @@ function jacobiEigen(A) {
   const n = A.length;
   const M = A.map(row => row.slice());
   const V = Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => (i === j ? 1.0 : 0.0)));
-  for (let sweep = 0; sweep < 60; sweep++) {
+  for (let sweep = 0; sweep < 100; sweep++) {
     let maxOff = 0.0;
     for (let p = 0; p < n - 1; p++) {
       for (let q = p + 1; q < n; q++) {
@@ -749,8 +1099,8 @@ function jacobiEigen(A) {
   return { values, vectors: V };
 }
 
-// Exact Imhof (1961) P(sum_j eigvals[j] * chi2_1(noncentSq[j]) > 0) via log-u quadrature (du/u = dz)
-function imhofProbPos(eigvals, noncentSq) {
+// Exact Imhof (1961) P(sum_j eigvals[j] * chi2_{dfs[j]}(noncentSq[j]) > 0) via log-u quadrature (du/u = dz)
+function imhofProbPos(eigvals, noncentSq, dfs = null) {
   let scale = 0.0;
   for (let j = 0; j < eigvals.length; j++) {
     const a = Math.abs(eigvals[j]);
@@ -765,111 +1115,302 @@ function imhofProbPos(eigvals, noncentSq) {
     const u = Math.exp(zMin + (i + 0.5) * h);
     let theta = 0.0, logRho = 0.0;
     for (let j = 0; j < lam.length; j++) {
+      const dfj = dfs ? dfs[j] : 1.0;
       const lu = lam[j] * u;
       const lu2 = lu * lu;
       const denom = 1.0 + lu2;
       const e2 = noncentSq[j];
-      theta += 0.5 * (Math.atan(lu) + (e2 * lu) / denom);
-      logRho += 0.25 * Math.log(denom) + 0.5 * (e2 * lu2) / denom;
+      theta += 0.5 * (dfj * Math.atan(lu) + (e2 * lu) / denom);
+      logRho += 0.25 * dfj * Math.log(denom) + 0.5 * (e2 * lu2) / denom;
     }
     if (logRho < 700.0) sum += Math.sin(theta) * Math.exp(-logRho);
   }
   return Math.min(1.0, Math.max(0.0, 0.5 + (sum * h) / Math.PI));
 }
 
-// Exact P(|t_1samp| > t_crit(L-1)) for heteroscedastic y_l ~ N(delta, v_l)
-function exactHeteroscedasticPairedPower(vArr, delta, alpha = 0.05) {
+// Exact P(|t_1samp| > tc) for heteroscedastic y_l ~ N(delta, v_l), extended to exact D-arm pooled-SE Dunnett
+function exactHeteroscedasticPairedPower(vArr, delta, alpha = 0.05, critOverride = null, nDoses = 1, covArr = null) {
   const L = vArr.length;
   if (L < 2) return NaN;
-  const tc = tCritTwoSided(L - 1, alpha);
-  const c = (tc * tc) / (L - 1);
-  const sv = vArr.map(v => Math.sqrt(Math.max(v, 1e-18)));
-  const A = Array.from({ length: L }, (_, i) =>
-    Array.from({ length: L }, (_, j) => {
-      const mij = (1.0 + c) / L - (i === j ? c : 0.0);
-      return sv[i] * mij * sv[j];
-    })
-  );
+  const tc = critOverride !== null ? critOverride : tCritTwoSided(L - 1, alpha);
+  if (nDoses <= 1) {
+    const c = (tc * tc) / (L - 1);
+    const sv = vArr.map(v => Math.sqrt(Math.max(v, 1e-18)));
+    const A = Array.from({ length: L }, (_, i) =>
+      Array.from({ length: L }, (_, j) => {
+        const mij = (1.0 + c) / L - (i === j ? c : 0.0);
+        return sv[i] * mij * sv[j];
+      })
+    );
+    const { values, vectors } = jacobiEigen(A);
+    const eta2 = Array.from({ length: L }, (_, j) => {
+      let wj = 0.0;
+      for (let i = 0; i < L; i++) wj += vectors[i][j] * (delta / sv[i]);
+      return wj * wj;
+    });
+    return imhofProbPos(values, eta2);
+  }
+
+  // Exact D-arm pooled-SE Dunnett quadratic form via orthonormal dose rotation u1=e1, u2=(0,1,...,1)/sqrt(D-1)
+  const D = nDoses;
+  const cPool = (tc * tc) / (D * L * (L - 1));
+  const l11 = new Array(L), l21 = new Array(L), l22 = new Array(L), sRem = new Array(L);
+  const sqrtDm1 = Math.sqrt(D - 1.0);
+  for (let i = 0; i < L; i++) {
+    const vi = Math.max(vArr[i], 1e-18);
+    const ci = covArr ? Math.min(Math.max(covArr[i], 0.0), 0.999 * vi) : 0.0;
+    l11[i] = Math.sqrt(vi);
+    l21[i] = (sqrtDm1 * ci) / l11[i];
+    const v22 = vi + (D - 2.0) * ci - l21[i] * l21[i];
+    l22[i] = Math.sqrt(Math.max(v22, 0.0));
+    sRem[i] = Math.sqrt(Math.max(vi - ci, 0.0));
+  }
+  const n2 = 2 * L;
+  const A = Array.from({ length: n2 }, () => new Array(n2).fill(0.0));
+  for (let i = 0; i < L; i++) {
+    for (let j = 0; j < L; j++) {
+      const pIj = (i === j ? 1.0 : 0.0) - 1.0 / L;
+      const m1Ij = 1.0 / (L * L) - cPool * pIj;
+      const m2Ij = -cPool * pIj;
+      A[i][j] = l11[i] * m1Ij * l11[j] + l21[i] * m2Ij * l21[j];
+      const a12 = l21[i] * m2Ij * l22[j];
+      A[i][L + j] = a12;
+      A[L + j][i] = a12;
+      A[L + i][L + j] = l22[i] * m2Ij * l22[j];
+    }
+  }
   const { values, vectors } = jacobiEigen(A);
-  const eta2 = Array.from({ length: L }, (_, j) => {
+  const eigAll = [];
+  const etaAll = [];
+  const dfAll = [];
+  for (let j = 0; j < n2; j++) {
+    if (Math.abs(values[j]) <= 1e-15) continue;
     let wj = 0.0;
-    for (let i = 0; i < L; i++) wj += vectors[i][j] * (delta / sv[i]);
-    return wj * wj;
-  });
-  return imhofProbPos(values, eta2);
+    for (let i = 0; i < L; i++) {
+      const m1 = delta / l11[i];
+      wj += vectors[i][j] * m1;
+      if (l22[i] > 1e-12) wj += vectors[L + i][j] * (-(l21[i] * m1) / l22[i]);
+    }
+    eigAll.push(values[j]);
+    etaAll.push(wj * wj);
+    dfAll.push(1.0);
+  }
+  if (D > 2) {
+    const B = Array.from({ length: L }, (_, i) =>
+      Array.from({ length: L }, (_, j) => {
+        const m2Ij = -cPool * ((i === j ? 1.0 : 0.0) - 1.0 / L);
+        return sRem[i] * m2Ij * sRem[j];
+      })
+    );
+    const eigB = jacobiEigen(B).values;
+    for (let k = 0; k < L; k++) {
+      if (Math.abs(eigB[k]) > 1e-15) {
+        eigAll.push(eigB[k]);
+        etaAll.push(0.0);
+        dfAll.push(D - 2.0);
+      }
+    }
+  }
+  return imhofProbPos(eigAll, etaAll, dfAll);
 }
 
-// Exact Imhof quadratic-form probability for heteroscedastic two-sample t-test (unpaired_site)
-function exactHeteroscedasticUnpairedPower(v0Arr, v1Arr, delta, alpha = 0.05) {
-  const L = v0Arr.length;
-  if (L < 2) return NaN;
-  const vb0 = v0Arr.reduce((a, b) => a + b, 0) / L;
-  const vb1 = v1Arr.reduce((a, b) => a + b, 0) / L;
-  const dfW = ((vb0 + vb1) * (vb0 + vb1)) / ((vb0 * vb0 + vb1 * vb1) / (L - 1));
-  const tc = tCritTwoSided(dfW, alpha);
-  const c = (tc * tc) / (L - 1);
-  const n = 2 * L;
+// Exact Imhof quadratic-form probability for heteroscedastic two-sample Welch t-test / D-arm pooled-SE Dunnett (L0, L1 >= 2)
+function exactHeteroscedasticUnpairedPower(v0Arr, v1Arr, delta, alpha = 0.05, critOverride = null, nDoses = 1) {
+  const L0 = v0Arr.length, L1 = v1Arr.length;
+  if (L0 < 2 || L1 < 2) return NaN;
+  const vb0 = v0Arr.reduce((a, b) => a + b, 0) / L0;
+  const vb1 = v1Arr.reduce((a, b) => a + b, 0) / L1;
+  const s0 = vb0 / L0, s1 = vb1 / L1;
+  const dfW = ((s0 + s1) * (s0 + s1)) / ((s0 * s0) / (L0 - 1) + (s1 * s1) / (L1 - 1));
+  const tc = critOverride !== null ? critOverride : tCritTwoSided(dfW, alpha);
+  const D = Math.max(1, nDoses);
+  const c0 = (tc * tc) / (L0 * (L0 - 1));
+  const c1 = (tc * tc) / (D * L1 * (L1 - 1));
+  const n = L0 + L1;
   const sv = v0Arr.concat(v1Arr).map(v => Math.sqrt(Math.max(v, 1e-18)));
   const A = Array.from({ length: n }, (_, i) =>
     Array.from({ length: n }, (_, j) => {
-      const iArm = i < L ? 0 : 1, jArm = j < L ? 0 : 1;
       let mij;
-      if (iArm === jArm) {
-        mij = (1.0 + c) / L - (i === j ? c : 0.0);
+      if (i < L0 && j < L0) {
+        mij = 1.0 / (L0 * L0) + c0 / L0 - (i === j ? c0 : 0.0);
+      } else if (i >= L0 && j >= L0) {
+        mij = 1.0 / (L1 * L1) + c1 / L1 - (i === j ? c1 : 0.0);
       } else {
-        mij = -1.0 / L;
+        mij = -1.0 / (L0 * L1);
       }
       return sv[i] * mij * sv[j];
     })
   );
   const { values, vectors } = jacobiEigen(A);
-  const eta2 = Array.from({ length: n }, (_, j) => {
+  const eigAll = [];
+  const etaAll = [];
+  const dfAll = [];
+  for (let j = 0; j < n; j++) {
+    if (Math.abs(values[j]) <= 1e-15) continue;
     let wj = 0.0;
-    for (let i = L; i < n; i++) wj += vectors[i][j] * (delta / sv[i]);
-    return wj * wj;
-  });
-  return imhofProbPos(values, eta2);
+    for (let i = L0; i < n; i++) wj += vectors[i][j] * (delta / sv[i]);
+    eigAll.push(values[j]);
+    etaAll.push(wj * wj);
+    dfAll.push(1.0);
+  }
+  if (D > 1) {
+    const B = Array.from({ length: L1 }, (_, i) =>
+      Array.from({ length: L1 }, (_, j) => {
+        const mIj = -c1 * ((i === j ? 1.0 : 0.0) - 1.0 / L1);
+        return sv[L0 + i] * mIj * sv[L0 + j];
+      })
+    );
+    const eigB = jacobiEigen(B).values;
+    for (let k = 0; k < L1; k++) {
+      if (Math.abs(eigB[k]) > 1e-15) {
+        eigAll.push(eigB[k]);
+        etaAll.push(0.0);
+        dfAll.push(D - 1.0);
+      }
+    }
+  }
+  return imhofProbPos(eigAll, etaAll, dfAll);
 }
 
 // Exact 4-level multi-site power (balanced OR arbitrarily unbalanced per-lab K_l, P_l) & donor-pooled Type-I error
-function computeMultisitePower(L, K, P, W, d, vs, vst, vt, vm, vr, vi, design, alpha = 0.05) {
+function computeMultisitePower(L, K, P, W, d, vs, vst, vt, vm, vr, vi, design, alpha = 0.05, opts = {}) {
+  const Wtrt = W;
+  const Wveh = opts.Wveh !== undefined ? opts.Wveh : W;
+  const dropout = opts.dropout !== undefined ? opts.dropout : 0.0;
+  const nDoses = opts.nDoses !== undefined ? opts.nDoses : 1;
+  const doseCorr = opts.doseCorr !== undefined ? opts.doseCorr : 0.0;
+  const trtVarScale = opts.trtVarScale !== undefined ? Math.max(1e-6, Number(opts.trtVarScale)) : 1.0;
+  const rIc = nDoses > 1 ? Math.max(0.0, Math.min(1.0, doseCorr)) : 0.0;
+
   const KArr = Array.isArray(K) ? K.map(Number) : Array.from({ length: L }, () => Number(K));
   const PArr = Array.isArray(P) ? P.map(Number) : Array.from({ length: L }, () => Number(P));
   const nSites = KArr.length;
   const isBalanced = KArr.every(x => x === KArr[0]) && PArr.every(x => x === PArr[0]);
   const tot = Math.max(vs + vt + vm + vr, 1e-12);
-  const vSite = vs / tot, vSiteTrt = vst / tot, vTop = vt / tot, vMid = vm / tot, vRes = vr / tot, vTopTrt = vi / tot;
+  const vSite = vs / tot, vSiteTrt = vst / tot, vTop = vt / tot, vMid = vm / tot, vRes = vr / tot, vResT = vRes * trtVarScale, vTopTrt = vi / tot;
   const des4 = design === "unpaired_top" ? "unpaired_site" : design;
+
+  const invWt = expectedInvSurvivingWells(Wtrt, dropout);
+  const invWv = expectedInvSurvivingWells(Wveh, dropout);
+  const pArmT = dropout > 0 ? (1.0 - Math.pow(dropout, Wtrt)) : 1.0;
+  const pArmV = dropout > 0 ? (1.0 - Math.pow(dropout, Wveh)) : 1.0;
+  const poolDf = (dfRaw, rho, isPaired = true) => {
+    if (nDoses <= 1) return dfRaw;
+    if (isPaired) return (dfRaw * nDoses) / (1.0 + (nDoses - 1.0) * rho * rho);
+    const oneMR = 1.0 - rho;
+    return (dfRaw * nDoses * (rho * rho + oneMR * oneMR)) / Math.max(nDoses * rho * rho + oneMR * oneMR, 1e-12);
+  };
+  const rampFactors = nDoses > 1 ? Array.from({ length: nDoses }, (_, i) => i / (nDoses - 1)) : [1.0];
 
   const Md = KArr.reduce((a, b) => a + b, 0);
   const platesPerArm = KArr.reduce((acc, kl, i) => acc + kl * PArr[i], 0);
-  const totalWells = platesPerArm * W;
-  let power, powerIvw, siteNullType1, dfSite, totalPlates, donorPooledType1 = NaN;
+  const totalWells = platesPerArm * Wtrt;
+  const totalWellsVeh = platesPerArm * Wveh;
+  let power, disjunctivePower = NaN, powerIvw, siteNullType1, dfSite, dfPool, totalPlates, wellsPerPlate, critVal, rhoDunnett = 0.5, clusterLossProb = 0.0, donorPooledType1 = NaN;
 
   if (des4 === "within_plate" || des4 === "between_plate") {
-    totalPlates = des4 === "within_plate" ? platesPerArm : 2 * platesPerArm;
-    const bArr = PArr.map(pl =>
+    totalPlates = des4 === "within_plate" ? platesPerArm : (nDoses + 1) * platesPerArm;
+    wellsPerPlate = des4 === "within_plate" ? (Wveh + nDoses * Wtrt) : Math.max(Wveh, Wtrt);
+    const pPlate = pArmT * pArmV;
+    const pDonArr = PArr.map(pl =>
       des4 === "within_plate"
-        ? vTopTrt + (2 * vRes) / (pl * W)
-        : vTopTrt + (2 * vMid) / pl + (2 * vRes) / (pl * W)
+        ? (1.0 - Math.pow(1.0 - pPlate, pl))
+        : ((1.0 - Math.pow(1.0 - pArmV, pl)) * (1.0 - Math.pow(1.0 - pArmT, pl)))
     );
-    const vArr = KArr.map((kl, i) => vSiteTrt + bArr[i] / kl);
+    const pSiteArr = KArr.map((kl, i) => 1.0 - Math.pow(1.0 - pDonArr[i], kl));
+    const invKArr = KArr.map((kl, i) => expectedInvSurvivingWells(kl, 1.0 - pDonArr[i]));
+    const bArr = PArr.map(pl => {
+      if (des4 === "within_plate") {
+        const invP = expectedInvSurvivingWells(pl, 1.0 - pPlate);
+        return vTopTrt + (vResT * invWt + vRes * invWv) * invP;
+      }
+      const invPv = expectedInvSurvivingWells(pl, 1.0 - pArmV);
+      const invPt = expectedInvSurvivingWells(pl, 1.0 - pArmT);
+      return vTopTrt + vMid * (invPv + invPt) + vResT * invWt * invPt + vRes * invWv * invPv;
+    });
+    const vArr = KArr.map((kl, i) => vSiteTrt + bArr[i] * invKArr[i]);
     dfSite = nSites - 1;
 
+    const vMean = vArr.reduce((a, b) => a + b, 0) / nSites;
+    const shArr = KArr.map((kl, i) => {
+      const invPv = des4 === "within_plate"
+        ? expectedInvSurvivingWells(PArr[i], 1.0 - pPlate)
+        : expectedInvSurvivingWells(PArr[i], 1.0 - pArmV);
+      return des4 === "within_plate"
+        ? (rIc * vSiteTrt + (rIc * vTopTrt + vRes * invWv * invPv) * invKArr[i])
+        : (rIc * vSiteTrt + (rIc * vTopTrt + vMid * invPv + vRes * invWv * invPv) * invKArr[i]);
+    });
+    const shMean = shArr.reduce((a, b) => a + b, 0) / nSites;
+    rhoDunnett = Math.min(0.99, Math.max(0.0, shMean / Math.max(vMean, 1e-18)));
+    dfPool = poolDf(dfSite, rhoDunnett, true);
+    critVal = nDoses > 1 ? dunnettCritTwoSided(nDoses, dfPool, rhoDunnett, alpha) : tCritTwoSided(dfPool, alpha);
+
     if (isBalanced) {
-      const trueVar0 = vArr[0] / nSites;
-      power = noncentralTPower(d / Math.sqrt(Math.max(trueVar0, 1e-18)), dfSite, alpha);
-      powerIvw = power;
-      siteNullType1 = nSites >= 2 ? alpha : NaN;
+      const pSite0 = pSiteArr[0];
+      if (pSite0 < 0.9999 && nSites >= 2) {
+        let wSum = 0.0, pSum = 0.0, dSum = 0.0;
+        for (let ls = 2; ls <= nSites; ls++) {
+          const pl = binomPmf(nSites, ls, pSite0);
+          if (pl < 1e-12) continue;
+          const dfl = poolDf(ls - 1, rhoDunnett, true);
+          const cl = nDoses > 1 ? dunnettCritTwoSided(nDoses, dfl, rhoDunnett, alpha) : tCritTwoSided(dfl, alpha);
+          const ncp = d / Math.sqrt(Math.max(vArr[0] / ls, 1e-18));
+          const pw = noncentralTPower(ncp, dfl, alpha, cl);
+          const dpw = nDoses > 1 ? dunnettDisjunctivePower(rampFactors.map(f => f * ncp), dfl, rhoDunnett, alpha, cl) : pw;
+          wSum += pl;
+          pSum += pl * pw;
+          dSum += pl * dpw;
+        }
+        clusterLossProb = Math.max(0.0, 1.0 - wSum);
+        power = wSum > 1e-12 ? (pSum / wSum) : NaN;
+        disjunctivePower = wSum > 1e-12 ? (dSum / wSum) : NaN;
+        powerIvw = power;
+        siteNullType1 = nSites >= 2 ? alpha : NaN;
+      } else {
+        const trueVar0 = vArr[0] / nSites;
+        const ncp0 = d / Math.sqrt(Math.max(trueVar0, 1e-18));
+        power = noncentralTPower(ncp0, dfPool, alpha, critVal);
+        disjunctivePower = nDoses > 1 ? dunnettDisjunctivePower(rampFactors.map(f => f * ncp0), dfPool, rhoDunnett, alpha, critVal) : power;
+        powerIvw = power;
+        siteNullType1 = nSites >= 2 ? alpha : NaN;
+      }
     } else {
-      power = exactHeteroscedasticPairedPower(vArr, d, alpha);
-      siteNullType1 = exactHeteroscedasticPairedPower(vArr, 0.0, alpha);
-      const precSum = vArr.reduce((acc, vl) => acc + 1.0 / Math.max(vl, 1e-18), 0.0);
-      powerIvw = noncentralTPower(d * Math.sqrt(precSum), dfSite, alpha);
+      const minPSite = Math.min(...pSiteArr);
+      if (minPSite < 0.9999 && nSites >= 2 && nSites <= 10) {
+        let wSum = 0.0, pSum = 0.0, aSum = 0.0, ivwSum = 0.0;
+        const nMasks = 1 << nSites;
+        for (let mask = 0; mask < nMasks; mask++) {
+          let prob = 1.0;
+          const subV = [];
+          const subSh = [];
+          for (let i = 0; i < nSites; i++) {
+            if (mask & (1 << i)) { prob *= pSiteArr[i]; subV.push(vArr[i]); subSh.push(shArr[i]); }
+            else { prob *= (1.0 - pSiteArr[i]); }
+          }
+          if (subV.length < 2 || prob < 1e-8) continue;
+          const dfl = poolDf(subV.length - 1, rhoDunnett, true);
+          const cl = nDoses > 1 ? dunnettCritTwoSided(nDoses, dfl, rhoDunnett, alpha) : tCritTwoSided(dfl, alpha);
+          wSum += prob;
+          pSum += prob * exactHeteroscedasticPairedPower(subV, d, alpha, cl, nDoses, subSh);
+          aSum += prob * exactHeteroscedasticPairedPower(subV, 0.0, alpha, cl, nDoses, subSh);
+          const precSub = subV.reduce((acc, vl) => acc + 1.0 / Math.max(vl, 1e-18), 0.0);
+          ivwSum += prob * noncentralTPower(d * Math.sqrt(precSub), dfl, alpha, cl);
+        }
+        clusterLossProb = Math.max(0.0, 1.0 - wSum);
+        power = wSum > 1e-12 ? (pSum / wSum) : NaN;
+        siteNullType1 = wSum > 1e-12 ? (aSum / wSum) : NaN;
+        powerIvw = wSum > 1e-12 ? (ivwSum / wSum) : NaN;
+        disjunctivePower = nDoses > 1 ? NaN : power;
+      } else {
+        power = exactHeteroscedasticPairedPower(vArr, d, alpha, critVal, nDoses, shArr);
+        siteNullType1 = exactHeteroscedasticPairedPower(vArr, 0.0, alpha, critVal, nDoses, shArr);
+        const precSum = vArr.reduce((acc, vl) => acc + 1.0 / Math.max(vl, 1e-18), 0.0);
+        powerIvw = noncentralTPower(d * Math.sqrt(precSum), dfPool, alpha, critVal);
+        disjunctivePower = nDoses > 1 ? NaN : power;
+      }
     }
 
     if (Md > 1) {
-      // Exact heteroscedastic projection-trace Satterthwaite donor-pooled Type-I error
       let eSsB = 0.0, sum1m2w = 0.0, sumWc = 0.0, eSsW = 0.0, varSsW = 0.0, numVarPool = 0.0;
       for (let i = 0; i < nSites; i++) {
         const kl = KArr[i], wl = kl / Md, cl = kl * vArr[i], bl = bArr[i];
@@ -891,28 +1432,131 @@ function computeMultisitePower(L, K, P, W, d, vs, vst, vt, vm, vr, vi, design, a
       donorPooledType1 = 2.0 * (1.0 - tCdf(tcPool / Math.sqrt(Math.max(vif, 1e-18)), dfEff));
     }
   } else {
-    // unpaired_site: L vehicle labs + L drug labs with schedule (K_l, P_l)
-    totalPlates = 2 * platesPerArm;
-    const b0Arr = PArr.map(pl => vTop + vMid / pl + vRes / (pl * W));
-    const b1Arr = b0Arr.map(b0 => b0 + vTopTrt);
-    const v0Arr = KArr.map((kl, i) => vSite + b0Arr[i] / kl);
-    const v1Arr = KArr.map((kl, i) => vSite + vSiteTrt + b1Arr[i] / kl);
+    totalPlates = (nDoses + 1) * platesPerArm;
+    wellsPerPlate = Math.max(Wveh, Wtrt);
+    const pDonVArr = PArr.map(pl => 1.0 - Math.pow(1.0 - pArmV, pl));
+    const pDonTArr = PArr.map(pl => 1.0 - Math.pow(1.0 - pArmT, pl));
+    const pSiteVArr = KArr.map((kl, i) => 1.0 - Math.pow(1.0 - pDonVArr[i], kl));
+    const pSiteTArr = KArr.map((kl, i) => 1.0 - Math.pow(1.0 - pDonTArr[i], kl));
+    const invKVArr = KArr.map((kl, i) => expectedInvSurvivingWells(kl, 1.0 - pDonVArr[i]));
+    const invKTArr = KArr.map((kl, i) => expectedInvSurvivingWells(kl, 1.0 - pDonTArr[i]));
+    const b0Arr = PArr.map(pl => {
+      const invPv = expectedInvSurvivingWells(pl, 1.0 - pArmV);
+      return vTop + vMid * invPv + vRes * invWv * invPv;
+    });
+    const b1Arr = PArr.map(pl => {
+      const invPt = expectedInvSurvivingWells(pl, 1.0 - pArmT);
+      return vTop + vTopTrt + vMid * invPt + vResT * invWt * invPt;
+    });
+    const v0Arr = KArr.map((kl, i) => vSite + b0Arr[i] * invKVArr[i]);
+    const v1Arr = KArr.map((kl, i) => vSite + vSiteTrt + b1Arr[i] * invKTArr[i]);
     const vb0 = v0Arr.reduce((a, b) => a + b, 0) / nSites;
     const vb1 = v1Arr.reduce((a, b) => a + b, 0) / nSites;
     dfSite = ((vb0 + vb1) * (vb0 + vb1)) / ((vb0 * vb0 + vb1 * vb1) / Math.max(nSites - 1, 1));
+    rhoDunnett = Math.min(0.99, Math.max(0.0, vb0 / Math.max(vb0 + vb1, 1e-18)));
+    dfPool = poolDf(dfSite, rhoDunnett, false);
+    critVal = nDoses > 1 ? dunnettCritTwoSided(nDoses, dfPool, rhoDunnett, alpha) : tCritTwoSided(dfPool, alpha);
 
     if (isBalanced) {
-      const trueVar0 = (vb0 + vb1) / nSites;
-      power = noncentralTPower(d / Math.sqrt(Math.max(trueVar0, 1e-18)), dfSite, alpha);
-      powerIvw = power;
-      siteNullType1 = nSites >= 2 ? alpha : NaN;
+      const pSV = pSiteVArr[0], pST = pSiteTArr[0];
+      if ((pSV < 0.9999 || pST < 0.9999) && nSites >= 2) {
+        let wSum = 0.0, pSum = 0.0, dSum = 0.0;
+        for (let l0 = 2; l0 <= nSites; l0++) {
+          const p0 = binomPmf(nSites, l0, pSV);
+          if (p0 < 1e-10) continue;
+          for (let l1 = 2; l1 <= nSites; l1++) {
+            const p1 = binomPmf(nSites, l1, pST);
+            const pr = p0 * p1;
+            if (pr < 1e-12) continue;
+            const s0 = vb0 / l0, s1 = vb1 / l1;
+            const dfl0 = ((s0 + s1) * (s0 + s1)) / ((s0 * s0) / (l0 - 1) + (s1 * s1) / (l1 - 1));
+            const dfl = poolDf(dfl0, rhoDunnett, false);
+            const cl = nDoses > 1 ? dunnettCritTwoSided(nDoses, dfl, rhoDunnett, alpha) : tCritTwoSided(dfl, alpha);
+            const ncp = d / Math.sqrt(Math.max(s0 + s1, 1e-18));
+            const pw = noncentralTPower(ncp, dfl, alpha, cl);
+            const dpw = nDoses > 1 ? dunnettDisjunctivePower(rampFactors.map(f => f * ncp), dfl, rhoDunnett, alpha, cl) : pw;
+            wSum += pr;
+            pSum += pr * pw;
+            dSum += pr * dpw;
+          }
+        }
+        clusterLossProb = Math.max(0.0, 1.0 - wSum);
+        power = wSum > 1e-12 ? (pSum / wSum) : NaN;
+        disjunctivePower = wSum > 1e-12 ? (dSum / wSum) : NaN;
+        powerIvw = power;
+        siteNullType1 = nSites >= 2 ? alpha : NaN;
+      } else {
+        const trueVar0 = (vb0 + vb1) / nSites;
+        const ncp0 = d / Math.sqrt(Math.max(trueVar0, 1e-18));
+        power = noncentralTPower(ncp0, dfPool, alpha, critVal);
+        disjunctivePower = nDoses > 1 ? dunnettDisjunctivePower(rampFactors.map(f => f * ncp0), dfPool, rhoDunnett, alpha, critVal) : power;
+        powerIvw = power;
+        siteNullType1 = nSites >= 2 ? alpha : NaN;
+      }
     } else {
-      power = exactHeteroscedasticUnpairedPower(v0Arr, v1Arr, d, alpha);
-      siteNullType1 = exactHeteroscedasticUnpairedPower(v0Arr, v1Arr, 0.0, alpha);
-      const v0Ivw = 1.0 / v0Arr.reduce((acc, v) => acc + 1.0 / Math.max(v, 1e-18), 0.0);
-      const v1Ivw = 1.0 / v1Arr.reduce((acc, v) => acc + 1.0 / Math.max(v, 1e-18), 0.0);
-      const dfIvw = ((v0Ivw + v1Ivw) * (v0Ivw + v1Ivw)) / ((v0Ivw * v0Ivw + v1Ivw * v1Ivw) / Math.max(nSites - 1, 1));
-      powerIvw = noncentralTPower(d / Math.sqrt(Math.max(v0Ivw + v1Ivw, 1e-18)), dfIvw, alpha);
+      const minPSiteU = Math.min(...pSiteVArr, ...pSiteTArr);
+      if (minPSiteU < 0.9999 && nSites >= 2 && nSites <= 10) {
+        const enumArmMasks = (pArr, vArr) => {
+          const nMasks = 1 << nSites;
+          let validProbTotal = 0.0;
+          const entries = [];
+          for (let mask = 0; mask < nMasks; mask++) {
+            let prob = 1.0;
+            const sub = [];
+            for (let i = 0; i < nSites; i++) {
+              if (mask & (1 << i)) { prob *= pArr[i]; sub.push(vArr[i]); }
+              else { prob *= (1.0 - pArr[i]); }
+            }
+            if (sub.length >= 2) {
+              validProbTotal += prob;
+              if (prob >= 1e-6) entries.push({ prob, sub });
+            }
+          }
+          entries.sort((a, b) => b.prob - a.prob);
+          const cap = nSites <= 5 ? 32 : 16;
+          return { validProbTotal, entries: entries.slice(0, cap) };
+        };
+        const mV = enumArmMasks(pSiteVArr, v0Arr);
+        const mT = enumArmMasks(pSiteTArr, v1Arr);
+        clusterLossProb = Math.max(0.0, 1.0 - mV.validProbTotal * mT.validProbTotal);
+        let wSum = 0.0, pSum = 0.0, aSum = 0.0, ivwSum = 0.0;
+        for (const e0 of mV.entries) {
+          const l0 = e0.sub.length;
+          const s0 = (e0.sub.reduce((a, b) => a + b, 0) / l0) / l0;
+          const v0I = 1.0 / e0.sub.reduce((acc, v) => acc + 1.0 / Math.max(v, 1e-18), 0.0);
+          for (const e1 of mT.entries) {
+            const pr = e0.prob * e1.prob;
+            if (pr < 1e-7) continue;
+            const l1 = e1.sub.length;
+            const s1 = (e1.sub.reduce((a, b) => a + b, 0) / l1) / l1;
+            const dfl0 = ((s0 + s1) * (s0 + s1)) / ((s0 * s0) / (l0 - 1) + (s1 * s1) / (l1 - 1));
+            const dfl = poolDf(dfl0, rhoDunnett, false);
+            const cl = nDoses > 1 ? dunnettCritTwoSided(nDoses, dfl, rhoDunnett, alpha) : tCritTwoSided(dfl, alpha);
+            wSum += pr;
+            pSum += pr * exactHeteroscedasticUnpairedPower(e0.sub, e1.sub, d, alpha, cl, nDoses);
+            aSum += pr * exactHeteroscedasticUnpairedPower(e0.sub, e1.sub, 0.0, alpha, cl, nDoses);
+            const v1I = 1.0 / e1.sub.reduce((acc, v) => acc + 1.0 / Math.max(v, 1e-18), 0.0);
+            const dfI0 = ((v0I + v1I) * (v0I + v1I)) / ((v0I * v0I) / (l0 - 1) + (v1I * v1I) / (l1 - 1));
+            const dfI = poolDf(dfI0, rhoDunnett, false);
+            const cI = nDoses > 1 ? dunnettCritTwoSided(nDoses, dfI, rhoDunnett, alpha) : tCritTwoSided(dfI, alpha);
+            ivwSum += pr * noncentralTPower(d / Math.sqrt(Math.max(v0I + v1I, 1e-18)), dfI, alpha, cI);
+          }
+        }
+        power = wSum > 1e-12 ? (pSum / wSum) : NaN;
+        siteNullType1 = wSum > 1e-12 ? (aSum / wSum) : NaN;
+        powerIvw = wSum > 1e-12 ? (ivwSum / wSum) : NaN;
+        disjunctivePower = nDoses > 1 ? NaN : power;
+      } else {
+        power = exactHeteroscedasticUnpairedPower(v0Arr, v1Arr, d, alpha, critVal, nDoses);
+        siteNullType1 = exactHeteroscedasticUnpairedPower(v0Arr, v1Arr, 0.0, alpha, critVal, nDoses);
+        const v0Ivw = 1.0 / v0Arr.reduce((acc, v) => acc + 1.0 / Math.max(v, 1e-18), 0.0);
+        const v1Ivw = 1.0 / v1Arr.reduce((acc, v) => acc + 1.0 / Math.max(v, 1e-18), 0.0);
+        const dfIvw0 = ((v0Ivw + v1Ivw) * (v0Ivw + v1Ivw)) / ((v0Ivw * v0Ivw + v1Ivw * v1Ivw) / Math.max(nSites - 1, 1));
+        const dfIvw = poolDf(dfIvw0, rhoDunnett, false);
+        const critIvw = nDoses > 1 ? dunnettCritTwoSided(nDoses, dfIvw, rhoDunnett, alpha) : tCritTwoSided(dfIvw, alpha);
+        powerIvw = noncentralTPower(d / Math.sqrt(Math.max(v0Ivw + v1Ivw, 1e-18)), dfIvw, alpha, critIvw);
+        disjunctivePower = nDoses > 1 ? NaN : power;
+      }
     }
 
     if (Md > 1) {
@@ -944,14 +1588,21 @@ function computeMultisitePower(L, K, P, W, d, vs, vst, vt, vm, vr, vi, design, a
 
   return {
     power,
+    disjunctivePower,
     powerIvw,
     siteNullType1,
     dfSite,
+    dfPool,
+    critVal,
+    rhoDunnett,
+    clusterLossProb,
     donorPooledType1,
     iccNonWell: vSite + vTop + vMid,
     totalTopUnits: Md,
     totalPlates,
+    wellsPerPlate,
     totalWells,
+    totalWellsVeh,
     isBalanced,
   };
 }
@@ -967,6 +1618,8 @@ function parseSchedule(str) {
   return nums;
 }
 
+let _lastProtocolSnapshot = null;
+
 function renderPower() {
   const design = document.getElementById("design").value;
   let L = +document.getElementById("L").value;
@@ -977,11 +1630,17 @@ function renderPower() {
   }
   const P = +document.getElementById("P").value;
   const W = +document.getElementById("W").value;
+  const Wveh = +document.getElementById("W_veh").value;
+  const nDoses = +document.getElementById("n_doses").value;
+  const dropout = +document.getElementById("dropout").value;
+  const doseCorr = +document.getElementById("dose_corr").value;
+  const alpha = +document.getElementById("alpha").value;
   const d = +document.getElementById("d").value;
   const vt = +document.getElementById("vt").value;
   const vm = +document.getElementById("vm").value;
   const vr = +document.getElementById("vr").value;
   const vi = +document.getElementById("vi").value;
+  const trtVarScale = +document.getElementById("trt_var_scale").value;
   const vs = +document.getElementById("vs").value;
   const vst = +document.getElementById("vst").value;
 
@@ -990,7 +1649,7 @@ function renderPower() {
   const kParsed = parseSchedule(kSchedRaw);
   const pParsed = parseSchedule(pSchedRaw);
 
-  let KArg = K, PArg = P, schedStatus = "Uses exact Imhof (1961) heteroscedastic quadratic-form quadrature + REML/IVW precision comparison.";
+  let KArg = K, PArg = P, schedStatus = "Uses exact Imhof (1961) heteroscedastic quadratic-form quadrature + Oracle IVW upper bound.";
   if (Array.isArray(kParsed)) {
     L = kParsed.length;
     document.getElementById("L").value = L;
@@ -1003,6 +1662,7 @@ function renderPower() {
 
   const isMulti = L >= 2;
   document.getElementById("unbal-box").style.display = isMulti ? "block" : "none";
+  document.getElementById("multisite-vc-box").style.display = isMulti ? "block" : "none";
 
   if (isMulti && Array.isArray(pParsed)) {
     if (pParsed.length === L) {
@@ -1024,45 +1684,97 @@ function renderPower() {
   document.getElementById("v_K").textContent = K;
   document.getElementById("v_P").textContent = P;
   document.getElementById("v_W").textContent = W;
+  document.getElementById("v_W_veh").textContent = Wveh;
+  document.getElementById("v_n_doses").textContent = nDoses === 1 ? "1 (2-arm)" : `${nDoses} (Dunnett)`;
+  document.getElementById("v_dropout").textContent = Math.round(dropout * 100) + "%";
+  document.getElementById("dose-corr-box").style.display = nDoses > 1 ? "block" : "none";
+  document.getElementById("v_dose_corr").textContent = doseCorr.toFixed(2);
   document.getElementById("v_d").textContent = d.toFixed(2);
   document.getElementById("v_vt").textContent = vt.toFixed(3);
   document.getElementById("v_vm").textContent = vm.toFixed(3);
   document.getElementById("v_vr").textContent = vr.toFixed(3);
   document.getElementById("v_vi").textContent = vi.toFixed(3);
+  document.getElementById("v_trt_var_scale").textContent = trtVarScale.toFixed(2) + "×";
   document.getElementById("v_vs").textContent = vs.toFixed(3);
   document.getElementById("v_vst").textContent = vst.toFixed(3);
 
+  const opts = { Wveh, dropout, nDoses, doseCorr, trtVarScale };
   const res = isMulti
-    ? computeMultisitePower(L, KArg, PArg, W, d, vs, vst, vt, vm, vr, vi, design)
-    : computeCellPower(K, P, W, d, vt, vm, vr, vi, design);
+    ? computeMultisitePower(L, KArg, PArg, W, d, vs, vst, vt, vm, vr, vi, design, alpha, opts)
+    : computeCellPower(K, P, W, d, vt, vm, vr, vi, design, alpha, opts);
 
   const pwr = res.power;
-  const dfVal = isMulti ? res.dfSite : res.dfTop;
+  const dfVal = nDoses > 1 ? res.dfPool : (isMulti ? res.dfSite : res.dfTop);
   const t1Val = isMulti ? res.donorPooledType1 : res.naiveType1;
   const isUnbalMulti = isMulti && !res.isBalanced;
 
+  // Compute exact minimum required K (single-site) or L (multi-site) for 80% and 90% power
+  const kMean = isUnbalMulti ? res.totalTopUnits / L : K;
+  const pMean = isUnbalMulti ? (res.totalWells / (W * res.totalTopUnits)) : P;
+  let min80 = null, min90 = null;
+  for (let nTry = 2; nTry <= 50; nTry++) {
+    const rTry = isMulti
+      ? computeMultisitePower(nTry, kMean, pMean, W, d, vs, vst, vt, vm, vr, vi, design, alpha, opts)
+      : computeCellPower(nTry, P, W, d, vt, vm, vr, vi, design, alpha, opts);
+    if (min80 === null && rTry.power >= 0.80) min80 = nTry;
+    if (min90 === null && rTry.power >= 0.90) { min90 = nTry; break; }
+  }
+  const unitSym = isMulti ? "L" : "K";
+  document.getElementById("lbl-req").textContent = isMulti ? "Min Labs (80% / 90%)" : "Min Donors/Dates (80% / 90%)";
+  document.getElementById("out-req").textContent = `${min80 ?? ">50"} / ${min90 ?? ">50"}`;
+  document.getElementById("out-req-sub").textContent = `Non-well ICC: ${(res.iccNonWell * 100).toFixed(1)}%`;
+
   document.getElementById("lbl-power").textContent = isMulti
-    ? (isUnbalMulti ? "Site-Level Power (Imhof)" : "Site-Level Power")
-    : "Top-Level Power";
+    ? (isUnbalMulti ? "Site-Level Power (Imhof)" : (nDoses > 1 ? `Pooled Dunnett Power (D=${nDoses})` : "Site-Level Power"))
+    : (nDoses > 1 ? `Pooled Dunnett Power (D=${nDoses})` : "Top-Level Power");
   document.getElementById("out-power").textContent = (pwr * 100).toFixed(1) + "%";
   const dfStr = Number.isInteger(dfVal) ? `${dfVal}` : dfVal.toFixed(1);
+  const rampNote = Number.isFinite(res.disjunctivePower) ? ` · ramp ${(res.disjunctivePower * 100).toFixed(1)}%` : "";
+  const critNote = nDoses > 1 ? ` · c=${res.critVal.toFixed(2)}${rampNote}` : "";
+  const nullAlphaLbl = nDoses > 1 ? "1-arm α" : "null α";
   document.getElementById("out-power-sub").textContent = isUnbalMulti
-    ? `REML/IVW ≈ ${(res.powerIvw * 100).toFixed(1)}% · null α = ${(res.siteNullType1 * 100).toFixed(1)}%`
+    ? `Oracle IVW bound ≈ ${(res.powerIvw * 100).toFixed(1)}% · ${nullAlphaLbl} = ${(res.siteNullType1 * 100).toFixed(1)}%`
     : (isMulti
-      ? `df = ${dfStr} (${L} labs, ${design === "unpaired_top" ? "unpaired-site" : design.replace("_", "-")})`
-      : `df = ${dfStr} (${design.replace("_", "-")})`);
+      ? `df_pool = ${dfStr} (${L} labs${critNote})`
+      : `df = ${dfStr} (${design.replace("_", "-")}${critNote})`);
   document.getElementById("kpi-power").className = "kpi " + (pwr >= 0.80 ? "ok" : "warn");
 
   document.getElementById("lbl-naive").textContent = isMulti ? "Donor-Pooled Type-I (No Site)" : "Naive Well t-test Type-I";
   document.getElementById("out-naive").textContent = (t1Val * 100).toFixed(1) + "%";
   document.getElementById("out-naive-sub").textContent = isMulti
-    ? (isUnbalMulti ? `Pooling ${res.totalTopUnits} unbalanced donors (nom. 5%)` : "Pooling L×K donors ignoring σ²_site×trt (nom. 5%)")
-    : "Satterthwaite null (nominal = 5.0%)";
-  document.getElementById("kpi-naive").className = "kpi " + (t1Val > 0.08 ? "warn" : "ok");
+    ? (isUnbalMulti ? `Pooling ${res.totalTopUnits} unbalanced donors (nom. ${(alpha*100).toFixed(1)}%)` : `Pooling L×K donors ignoring σ²_site×trt (nom. ${(alpha*100).toFixed(1)}%)`)
+    : `Satterthwaite null (nominal = ${(alpha*100).toFixed(1)}%)`;
+  document.getElementById("kpi-naive").className = "kpi " + (t1Val > alpha * 1.6 ? "warn" : "ok");
 
-  document.getElementById("out-icc").textContent = (res.iccNonWell * 100).toFixed(1) + "%";
   document.getElementById("out-wells").textContent = `${res.totalPlates} pl`;
-  document.getElementById("out-wells-sub").textContent = `${res.totalWells} wells/arm (${2 * res.totalWells} total)`;
+  const capBadge = (design === "within_plate" && res.wellsPerPlate > 96)
+    ? ` [>96w!]`
+    : ((design === "within_plate" && res.wellsPerPlate > 48) ? ` [96w req.]` : "");
+  const wellSummary = Wveh === W
+    ? `${res.totalWells} wells/arm (${res.wellsPerPlate} w/pl${capBadge})`
+    : `${res.totalWellsVeh} veh + ${res.totalWells}/dose (${res.wellsPerPlate} w/pl${capBadge})`;
+  document.getElementById("out-wells-sub").textContent = wellSummary;
+
+  _lastProtocolSnapshot = {
+    tool: "mea-validate v0.3.0",
+    design: isMulti && design === "unpaired_top" ? "unpaired_site" : design,
+    hierarchy: { L, K: KArg, P: PArg, W_trt: W, W_veh: Wveh, n_doses: nDoses, dose_interaction_corr: nDoses > 1 ? doseCorr : 0, qc_well_dropout: dropout },
+    parameters: { effect_sd: d, alpha, var_site: isMulti ? vs : 0, var_site_x_trt: isMulti ? vst : 0, var_top: vt, var_mid: vm, var_resid: vr, var_top_x_trt: vi, trt_resid_var_scale: trtVarScale },
+    results: {
+      power: Number(pwr.toFixed(4)),
+      disjunctive_linear_ramp_power: Number.isFinite(res.disjunctivePower) ? Number(res.disjunctivePower.toFixed(4)) : null,
+      df: Number((isMulti ? res.dfSite : res.dfTop).toFixed(2)),
+      df_pooled: Number(res.dfPool.toFixed(2)),
+      critical_value: Number(res.critVal.toFixed(4)),
+      cluster_loss_prob: Number((res.clusterLossProb || 0).toFixed(4)),
+      min_units_80pct: min80,
+      min_units_90pct: min90,
+      non_well_icc: Number(res.iccNonWell.toFixed(4)),
+      naive_or_pooled_null_type1: Number(t1Val.toFixed(4)),
+      total_plates: res.totalPlates,
+      wells_per_plate: res.wellsPerPlate,
+    },
+  };
 
   const svg = document.getElementById("power-svg");
   const Wsvg = 640, Hsvg = 315, padL = 52, padR = 24, padT = 28, padB = 42;
@@ -1071,19 +1783,16 @@ function renderPower() {
   const xMap = x => padL + ((x - xMin) / (xMax - xMin)) * plotW;
   const yMap = p => padT + (1 - p) * plotH;
 
-  const kMean = isUnbalMulti ? res.totalTopUnits / L : K;
-  const pMean = isUnbalMulti ? (res.totalWells / (W * res.totalTopUnits)) : P;
-
   let wiPts = [], bwPts = [], unPts = [];
   for (let x = xMin; x <= xMax; x++) {
     if (isMulti) {
-      wiPts.push([xMap(x), yMap(computeMultisitePower(x, kMean, pMean, W, d, vs, vst, vt, vm, vr, vi, "within_plate").power)]);
-      bwPts.push([xMap(x), yMap(computeMultisitePower(x, kMean, pMean, W, d, vs, vst, vt, vm, vr, vi, "between_plate").power)]);
-      unPts.push([xMap(x), yMap(computeMultisitePower(x, kMean, pMean, W, d, vs, vst, vt, vm, vr, vi, "unpaired_site").power)]);
+      wiPts.push([xMap(x), yMap(computeMultisitePower(x, kMean, pMean, W, d, vs, vst, vt, vm, vr, vi, "within_plate", alpha, opts).power)]);
+      bwPts.push([xMap(x), yMap(computeMultisitePower(x, kMean, pMean, W, d, vs, vst, vt, vm, vr, vi, "between_plate", alpha, opts).power)]);
+      unPts.push([xMap(x), yMap(computeMultisitePower(x, kMean, pMean, W, d, vs, vst, vt, vm, vr, vi, "unpaired_site", alpha, opts).power)]);
     } else {
-      wiPts.push([xMap(x), yMap(computeCellPower(x, P, W, d, vt, vm, vr, vi, "within_plate").power)]);
-      bwPts.push([xMap(x), yMap(computeCellPower(x, P, W, d, vt, vm, vr, vi, "between_plate").power)]);
-      unPts.push([xMap(x), yMap(computeCellPower(x, P, W, d, vt, vm, vr, vi, "unpaired_top").power)]);
+      wiPts.push([xMap(x), yMap(computeCellPower(x, P, W, d, vt, vm, vr, vi, "within_plate", alpha, opts).power)]);
+      bwPts.push([xMap(x), yMap(computeCellPower(x, P, W, d, vt, vm, vr, vi, "between_plate", alpha, opts).power)]);
+      unPts.push([xMap(x), yMap(computeCellPower(x, P, W, d, vt, vm, vr, vi, "unpaired_top", alpha, opts).power)]);
     }
   }
   const toPath = pts => pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ");
@@ -1106,12 +1815,13 @@ function renderPower() {
 
   const xAxisLbl = isMulti
     ? (isUnbalMulti
-      ? `Labs per arm (L; curves at mean K=${kMean.toFixed(1)}, P=${pMean.toFixed(1)}; dot=unbalanced Imhof, ◆=REML/IVW)`
+      ? `Labs per arm (L; curves at mean K=${kMean.toFixed(1)}, P=${pMean.toFixed(1)}; dot=unbalanced Imhof, ◆=Oracle IVW bound)`
       : `Independent laboratories / sites per arm (L; with K=${K} donors/lab)`)
     : "Independent human donor lines / culture dates per arm (K)";
+  const armMult = nDoses + 1;
   const l1 = isMulti ? "Within-plate (L×K×P pl)" : "Within-plate (K×P pl)";
-  const l2 = isMulti ? "Between-plate paired (2×L×K×P)" : "Between-plate paired (2×K×P pl)";
-  const l3 = isMulti ? "Unpaired labs (2×L×K×P)" : "Unpaired top (2×K×P pl)";
+  const l2 = isMulti ? `Between-plate (${armMult}×L×K×P)` : `Between-plate (${armMult}×K×P pl)`;
+  const l3 = isMulti ? `Unpaired labs (${armMult}×L×K×P)` : `Unpaired top (${armMult}×K×P pl)`;
 
   svg.innerHTML = `
     ${grid}
@@ -1133,26 +1843,62 @@ function renderPower() {
     </g>
   `;
 
+  const rampTxt = Number.isFinite(res.disjunctivePower)
+    ? `; linear-ramp disjunctive power = ${(res.disjunctivePower * 100).toFixed(1)}%`
+    : "; single-arm max-dose Imhof power (use Python MC for unbalanced multi-dose ramp)";
+  const doseTxt = nDoses > 1 ? ` with ${nDoses}-dose pooled-SE Dunnett FWER control (c = ${res.critVal.toFixed(2)}, ρ = ${res.rhoDunnett.toFixed(2)}, df_pool = ${res.dfPool.toFixed(1)}${rampTxt})` : "";
+  const capWarn = (design === "within_plate" && res.wellsPerPlate > 96)
+    ? ` [Capacity warning: ${res.wellsPerPlate} wells/plate exceeds standard 96-well MEA plate capacity!]`
+    : ((design === "within_plate" && res.wellsPerPlate > 48)
+      ? ` [Plate format note: ${res.wellsPerPlate} wells/plate exceeds a 48-well MEA plate and requires a 96-well plate.]`
+      : "");
+  const lossWarn = (res.clusterLossProb && res.clusterLossProb > 0.01)
+    ? ` [Warning: ${(res.clusterLossProb * 100).toFixed(1)}% of studies lose <2 analyzable clusters under ${Math.round(dropout * 100)}% dropout at W=${W}!]`
+    : "";
+  const dropTxt = dropout > 0 ? ` and ${Math.round(dropout * 100)}% well QC attrition${lossWarn}` : "";
   let msg;
   if (isUnbalMulti) {
     const kDesc = Array.isArray(KArg) ? `[${KArg.join(",")}]` : `${K}/lab`;
     const pDesc = Array.isArray(PArg) ? `[${PArg.join(",")}]` : `${P}/donor`;
-    msg = `Unbalanced ${L}-lab design (K=${kDesc}, P=${pDesc}, ${res.totalPlates} total plates): Exact Imhof (1961) unweighted site-level power is ${(pwr * 100).toFixed(1)}% (null α = ${(res.siteNullType1 * 100).toFixed(1)}%), whereas precision-weighted REML/IVW recovers up to ${(res.powerIvw * 100).toFixed(1)}% power. Naive donor-pooling ignoring site clustering inflates null Type-I error to ${(t1Val * 100).toFixed(1)}%.`;
+    msg = `Unbalanced ${L}-lab design (K=${kDesc}, P=${pDesc}, ${res.totalPlates} plates${doseTxt}${dropTxt}${capWarn}): Exact Imhof (1961) unweighted site-level power is ${(pwr * 100).toFixed(1)}% (null α = ${(res.siteNullType1 * 100).toFixed(1)}%); Oracle known-weights IVW upper bound is ${(res.powerIvw * 100).toFixed(1)}% (finite-sample Röver-Knapp-Hartung is more conservative at small L). Naive donor-pooling inflates null Type-I error to ${(t1Val * 100).toFixed(1)}%.`;
   } else if (isMulti) {
-    msg = t1Val > 0.10
-      ? `Multi-site warning (${L} labs × ${K} donors/lab, ${res.totalPlates} total plates): Even donor-level inference ignoring inter-lab heterogeneity inflates false positives to ${(t1Val * 100).toFixed(1)}% (vs 5.0% nominal). Use site-level or 4-level REML LMM inference (current power: ${(pwr * 100).toFixed(1)}%).`
-      : `4-level multi-site design (${L} labs × ${K} donors/lab, ${res.totalPlates} total plates): Site-level inference stays calibrated at 5.0% Type-I error and achieves ${(pwr * 100).toFixed(1)}% power at d = ${d.toFixed(2)} SD.`;
+    msg = t1Val > alpha * 2.0
+      ? `Multi-site warning (${L} labs × ${K} donors/lab, ${res.totalPlates} plates${doseTxt}${dropTxt}${capWarn}): Even donor-level inference ignoring inter-lab heterogeneity inflates false positives to ${(t1Val * 100).toFixed(1)}% (vs ${(alpha * 100).toFixed(1)}% nominal). Site-level power is ${(pwr * 100).toFixed(1)}% (min ${unitSym} for 80%/90%: ${min80 ?? ">50"}/${min90 ?? ">50"}).`
+      : `4-level multi-site design (${L} labs × ${K} donors/lab, ${res.totalPlates} plates${doseTxt}${dropTxt}${capWarn}): Site-level inference stays calibrated at ${(alpha * 100).toFixed(1)}% and achieves ${(pwr * 100).toFixed(1)}% power at d = ${d.toFixed(2)} SD.`;
   } else {
-    msg = t1Val > 0.10
-      ? `Warning: A naive well-level t-test on this ${design.replace("_", "-")} design (${res.totalPlates} total plates) inflates false positives to ${(t1Val * 100).toFixed(1)}% (vs 5.0% nominal). Use within-plate vehicle controls and top-level / REML mixed-effects inference.`
-      : `Top-level inference stays calibrated at 5.0% Type-I error; current ${res.totalPlates}-plate design achieves ${(pwr * 100).toFixed(1)}% power at d = ${d.toFixed(2)} SD.`;
+    msg = t1Val > alpha * 2.0
+      ? `Warning: A naive well-level t-test on this ${design.replace("_", "-")} design (${res.totalPlates} plates${doseTxt}${dropTxt}${capWarn}) inflates false positives to ${(t1Val * 100).toFixed(1)}% (vs ${(alpha * 100).toFixed(1)}% nominal). Top-level paired/REML inference achieves ${(pwr * 100).toFixed(1)}% power (min K for 80%/90%: ${min80 ?? ">50"}/${min90 ?? ">50"}).`
+      : `Top-level inference stays calibrated at ${(alpha * 100).toFixed(1)}%${doseTxt}${dropTxt}${capWarn}; current ${res.totalPlates}-plate design achieves ${(pwr * 100).toFixed(1)}% power at d = ${d.toFixed(2)} SD (min K for 80%/90%: ${min80 ?? ">50"}/${min90 ?? ">50"}).`;
   }
   document.getElementById("power-insight").textContent = msg;
+}
+
+function copyProtocolJson() {
+  if (!_lastProtocolSnapshot) return;
+  const text = JSON.stringify(_lastProtocolSnapshot, null, 2);
+  const el = document.getElementById("copy-status");
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => {
+      el.textContent = "Copied protocol JSON to clipboard.";
+      setTimeout(() => { el.textContent = ""; }, 2500);
+    }).catch(() => { el.textContent = "Clipboard blocked; see console."; console.log(text); });
+  } else {
+    console.log(text);
+    el.textContent = "Logged protocol JSON to browser console.";
+  }
 }
 
 function applyPreset(name) {
   document.getElementById("K_sched").value = "";
   document.getElementById("P_sched").value = "";
+  document.getElementById("W").value = 6;
+  document.getElementById("W_veh").value = 6;
+  document.getElementById("n_doses").value = 1;
+  document.getElementById("dropout").value = 0;
+  document.getElementById("dose_corr").value = 0;
+  document.getElementById("trt_var_scale").value = 1.0;
+  document.getElementById("alpha").value = "0.05";
+
   if (name === "pavlinek") {
     document.getElementById("design").value = "within_plate";
     document.getElementById("L").value = 1;
@@ -1173,6 +1919,22 @@ function applyPreset(name) {
     document.getElementById("vm").value = 0.528;
     document.getElementById("vr").value = 0.457;
     document.getElementById("vi").value = 0.15;
+    document.getElementById("vs").value = 0.00;
+    document.getElementById("vst").value = 0.00;
+  } else if (name === "multidose_48w") {
+    document.getElementById("design").value = "within_plate";
+    document.getElementById("L").value = 1;
+    document.getElementById("K").value = 6;
+    document.getElementById("P").value = 2;
+    document.getElementById("W").value = 3;
+    document.getElementById("W_veh").value = 8;
+    document.getElementById("n_doses").value = 5;
+    document.getElementById("dropout").value = 0.10;
+    document.getElementById("d").value = 1.0;
+    document.getElementById("vt").value = 0.015;
+    document.getElementById("vm").value = 0.528;
+    document.getElementById("vr").value = 0.457;
+    document.getElementById("vi").value = 0.10;
     document.getElementById("vs").value = 0.00;
     document.getElementById("vst").value = 0.00;
   } else if (name === "epa") {
@@ -1213,7 +1975,6 @@ function applyPreset(name) {
     document.getElementById("L").value = 4;
     document.getElementById("K").value = 4;
     document.getElementById("P").value = 2;
-    document.getElementById("W").value = 6;
     document.getElementById("d").value = 1.0;
     document.getElementById("vt").value = 0.015;
     document.getElementById("vm").value = 0.528;
@@ -1326,7 +2087,7 @@ if (typeof document !== "undefined") {
     document.getElementById("P_sched").value = "";
     renderPower();
   });
-  ["design", "K", "P", "W", "d", "vt", "vm", "vr", "vi", "vs", "vst", "K_sched", "P_sched"].forEach(id => {
+  ["design", "K", "P", "W", "W_veh", "n_doses", "dropout", "dose_corr", "trt_var_scale", "alpha", "d", "vt", "vm", "vr", "vi", "vs", "vst", "K_sched", "P_sched"].forEach(id => {
     document.getElementById(id).addEventListener("input", renderPower);
     document.getElementById(id).addEventListener("change", renderPower);
   });

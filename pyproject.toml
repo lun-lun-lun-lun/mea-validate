@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "meavalidate"
-version = "0.2.0"
-description = "Empirical REML variance components, nested FDA NAM statistical power simulations, and leakage-free GroupedMEACV validation for neural MEA pharmacology."
+version = "0.4.0"
+description = "Woodbury REML variance components with Satterthwaite & Kenward-Roger inference and Type-III ANOVA, realistic multi-dose/multi-site FDA NAM power simulations, field-standard MEA network-burst/STTC features, and sklearn-compatible leakage-free GroupedMEACV validation."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
@@ -56,6 +56,7 @@ Documentation = "https://lun-lun-lun-lun.github.io/mea-validate/"
 Issues = "https://github.com/lun-lun-lun-lun/mea-validate/issues"
 
 [project.scripts]
+meavalidate = "meavalidate.cli:main"
 meavalidate-part1 = "meavalidate.run_part1:main"
 meavalidate-part2 = "meavalidate.run_part2:main"
 meavalidate-sensitivity = "meavalidate.run_sensitivity:main"
